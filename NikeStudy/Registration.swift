@@ -52,6 +52,7 @@ final class RegistrationController: UIViewController {
     private let scroll = UIScrollView()
     private let birthday = FormField("Date of Birth", symbol: "calendar", floating: false)
     private let picker = UIDatePicker()
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
@@ -78,6 +79,12 @@ final class RegistrationController: UIViewController {
         let margin: CGFloat = view.bounds.width < 360 ? 20 : 34
         let contents = fields()
         scroll.place(contents)
+        // Панель принадлежит листу. Клавиатура ограничивает лишь видимую часть формы.
+        // При закрытии лист может уехать ниже клавиатуры, сохраняя размеры панелей.
+        let aboveKeyboard = scroll.bottomAnchor.constraint(lessThanOrEqualTo: view.keyboardLayoutGuide.topAnchor)
+        aboveKeyboard.priority = UILayoutPriority(999)
+        let fillAvailableSpace = scroll.bottomAnchor.constraint(equalTo: footer.topAnchor)
+        fillAvailableSpace.priority = .defaultHigh
         NSLayoutConstraint.activate([
             bar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             bar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -93,11 +100,14 @@ final class RegistrationController: UIViewController {
             scroll.topAnchor.constraint(equalTo: bar.bottomAnchor),
             scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scroll.bottomAnchor.constraint(equalTo: footer.topAnchor),
+            scroll.heightAnchor.constraint(greaterThanOrEqualToConstant: 0),
+            scroll.bottomAnchor.constraint(lessThanOrEqualTo: footer.topAnchor),
+            aboveKeyboard,
+            fillAvailableSpace,
             footer.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             footer.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             footer.heightAnchor.constraint(equalToConstant: 50),
-            footer.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
+            footer.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
             contents.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 30),
             contents.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -10),
             contents.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor, constant: margin),
