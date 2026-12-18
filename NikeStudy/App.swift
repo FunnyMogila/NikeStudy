@@ -53,10 +53,6 @@ final class StoreTabs: UITabBarController {
             tab(shop, "Shop", "magnifyingglass"),
             tab(favorites, "Favorites", "heart")
         ]
-        shop.openCategory = { [weak self, weak home] category in
-            self?.selectedIndex = 0
-            home?.show(category)
-        }
         selectedIndex = 1
         store.load()
     }

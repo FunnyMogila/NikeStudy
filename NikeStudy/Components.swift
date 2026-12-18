@@ -42,12 +42,20 @@ func picture(_ name: String, mode: UIView.ContentMode = .scaleAspectFill) -> UII
     return image
 }
 
-func pill(_ title: String, outline: Bool = false, dark: Bool = false, action: @escaping () -> Void) -> UIButton {
+// В макете эти значки относятся к оформлению, у них нет действий.
+func navigationArtwork(_ symbol: String) -> UIBarButtonItem {
+    let image = UIImageView(image: UIImage(systemName: symbol))
+    image.tintColor = .black
+    image.isAccessibilityElement = false
+    return UIBarButtonItem(customView: image)
+}
+
+func pill(_ title: String, outline: Bool = false, action: @escaping () -> Void) -> UIButton {
     let button = UIButton(type: .system)
     button.setTitle(title, for: .normal)
     button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
-    button.setTitleColor(outline || dark ? .white : .black, for: .normal)
-    button.backgroundColor = outline ? .clear : (dark ? .black : .white)
+    button.setTitleColor(outline ? .white : .black, for: .normal)
+    button.backgroundColor = outline ? .clear : .white
     button.layer.cornerRadius = 25
     button.layer.borderWidth = outline ? 1 : 0
     button.layer.borderColor = UIColor.white.cgColor

@@ -143,14 +143,14 @@ final class ProductPhoto: UIView {
         spinner.stopAnimating()
     }
 
-    func show(_ path: String, base: URL?) {
+    func show(_ path: String, base: URL?, onDisplay: ((UIImage?) -> Void)? = nil) {
         let local = CatalogStore.localURL.deletingLastPathComponent().appendingPathComponent((path as NSString).lastPathComponent)
         let candidate = URL(string: path, relativeTo: base)?.absoluteURL
         let url: URL
         if let candidate = candidate, ["http", "https"].contains(candidate.scheme ?? "") {
             url = candidate
         } else { url = local }
-        if url == current && (image.image != nil || task != nil) { return }
+        if url == current && (image.image != nil || task != nil) && onDisplay == nil { return }
         reset()
         current = url
         let light = ["elite", "heritage", "jordanbag", "crossbag", "forceWhite", "forceBlack"]
@@ -158,6 +158,7 @@ final class ProductPhoto: UIView {
         backgroundColor = UIColor(white: (light.contains(name) ? 246.0 : 242.0) / 255.0, alpha: 1)
         if let cached = Self.cache.object(forKey: url as NSURL) {
             image.image = cached
+            onDisplay?(cached)
             return
         }
         spinner.startAnimating()
@@ -171,6 +172,7 @@ final class ProductPhoto: UIView {
                 self.spinner.stopAnimating()
                 self.task = nil
                 self.image.image = photo ?? UIImage(systemName: "photo")
+                onDisplay?(self.image.image)
                 if let photo = photo, url.isFileURL || downloaded != nil {
                     Self.cache.setObject(photo, forKey: url as NSURL)
                 }

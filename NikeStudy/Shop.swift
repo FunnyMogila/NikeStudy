@@ -3,17 +3,9 @@ import UIKit
 private struct Promotion {
     let title: String
     let image: String
-    let category: Category
-
-    init(_ title: String, _ image: String, _ category: Category) {
-        self.title = title
-        self.image = image
-        self.category = category
-    }
 }
 
 final class ShopController: UIViewController {
-    var openCategory: ((Category) -> Void)?
     private let strip = CategoryStrip(["Men", "Women", "Kids"], spacing: 19, inset: 18)
     private let tileRatio: CGFloat = 220.0 / 375.0
     private let scroll = UIScrollView()
@@ -22,24 +14,26 @@ final class ShopController: UIViewController {
     private let banners = stack([], spacing: 5)
 
     private let collections = [
-        [Promotion("Best Sellers", "shop1", .all), Promotion("Featured in Nike Air", "shop2", .shoes),
-         Promotion("Jordan Essentials", "shop3", .hoodies)],
-        [Promotion("Nike Air", "shop4", .shoes), Promotion("Training", "shop5", .tops),
-         Promotion("Best Sellers", "shop1", .all)],
-        [Promotion("Everyday Essentials", "shop6", .accessories), Promotion("Air Max", "shop7", .shoes),
-         Promotion("Club Fleece", "shop3", .hoodies)]
+        [Promotion(title: "Best Sellers", image: "shop1"), Promotion(title: "Featured in Nike Air", image: "shop2"),
+         Promotion(title: "Jordan Essentials", image: "shop3")],
+        [Promotion(title: "Nike Air", image: "shop4"), Promotion(title: "Training", image: "shop5"),
+         Promotion(title: "Best Sellers", image: "shop1")],
+        [Promotion(title: "Everyday Essentials", image: "shop6"), Promotion(title: "Air Max", image: "shop7"),
+         Promotion(title: "Club Fleece", image: "shop3")]
     ]
     private let sections = [
-        Promotion("New & Featured", "banner1", .all), Promotion("Shoes", "banner2", .shoes),
-        Promotion("Clothing", "banner3", .hoodies), Promotion("Accessories & Equipment", "banner4", .accessories)
+        Promotion(title: "New & Featured", image: "banner1"), Promotion(title: "Shoes", image: "banner2"),
+        Promotion(title: "Clothing", image: "banner3"), Promotion(title: "Accessories & Equipment", image: "banner4")
     ]
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
-        navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .search, target: self, action: #selector(search))
+        navigationItem.rightBarButtonItem = navigationArtwork("magnifyingglass")
         scroll.showsVerticalScrollIndicator = false
         scroll.contentInsetAdjustmentBehavior = .never
+        carousel.accessibilityIdentifier = "shopCollections"
+        scroll.accessibilityIdentifier = "shopContent"
         carousel.showsHorizontalScrollIndicator = false
         carousel.alwaysBounceHorizontal = true
         let heading = label("Shop", 28, .medium)
@@ -93,7 +87,7 @@ final class ShopController: UIViewController {
             for item in group.arrangedSubviews { item.removeFromSuperview() }
         }
         for item in collections[strip.index] {
-            let tile = control(item)
+            let tile = UIView()
             tiles.addArrangedSubview(tile)
             // На фрейме 7 видны первые 130 из 220 точек второй фотографии.
             let widthRatio: CGFloat = item.image == "shop2" ? 130.0 / 375.0 : tileRatio
@@ -118,7 +112,7 @@ final class ShopController: UIViewController {
         carousel.contentOffset = .zero
         for offset in sections.indices {
             let item = sections[(offset + strip.index) % sections.count]
-            let banner = control(item)
+            let banner = UIView()
             banners.addArrangedSubview(banner)
             banner.fill(with: picture(item.image))
             banner.fill(with: Shade([0.10, 0.38, 0.20], positions: [0, 0.5, 1]))
@@ -130,21 +124,5 @@ final class ShopController: UIViewController {
                 title.centerYAnchor.constraint(equalTo: banner.centerYAnchor)
             ])
         }
-    }
-
-    private func control(_ item: Promotion) -> UIControl {
-        let control = UIControl()
-        control.isAccessibilityElement = true
-        control.accessibilityLabel = item.title
-        control.accessibilityTraits = .button
-        control.addAction(UIAction { [weak self] _ in self?.openCategory?(item.category) }, for: .touchUpInside)
-        return control
-    }
-
-    @objc private func search() {
-        openCategory?(.all)
-        guard let navigation = tabBarController?.selectedViewController as? UINavigationController,
-              let home = navigation.viewControllers.first as? CatalogController else { return }
-        home.startSearch()
     }
 }

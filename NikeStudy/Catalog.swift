@@ -55,6 +55,7 @@ private final class ProductCell: UICollectionViewCell {
     }
 
     func display(_ item: Product, store: CatalogStore) {
+        accessibilityIdentifier = "product-\(item.id)"
         name.text = item.name
         subtitle.text = item.subtitle
         price.text = item.priceText
@@ -73,20 +74,13 @@ private final class ProductCell: UICollectionViewCell {
     }
 }
 
-final class CatalogController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout, UISearchResultsUpdating {
+final class CatalogController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     enum Mode { case home, favorites }
-    private enum Order: String, CaseIterable {
-        case featured = "Featured"
-        case ascending = "Price: Low to High"
-        case descending = "Price: High to Low"
-    }
     private let store: CatalogStore
     private let mode: Mode
     private var items: [Product] = []
-    private var order: Order = .featured
     private let strip = CategoryStrip(Category.allCases.map(\.rawValue), spacing: 32, inset: 18)
     private let grid = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
-    private let search = UISearchController(searchResultsController: nil)
     private let refresh = UIRefreshControl()
     private let message = label("", 17, .medium, color: .secondaryLabel)
     private let spinner = UIActivityIndicatorView(style: .large)
@@ -107,18 +101,15 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
             navigationItem.leftBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "chevron.left"),
                                                                style: .plain, target: self, action: #selector(returnToShop))
             navigationItem.leftBarButtonItem?.accessibilityLabel = "Return to Shop"
+            navigationItem.rightBarButtonItems = [navigationArtwork("magnifyingglass"),
+                                                   navigationArtwork("slider.horizontal.3")]
         }
         view.backgroundColor = .white
-        search.obscuresBackgroundDuringPresentation = false
-        search.searchResultsUpdater = self
-        search.searchBar.placeholder = "Search products"
-        search.automaticallyShowsCancelButton = true
-        definesPresentationContext = true
-        configureSort()
+        strip.accessibilityIdentifier = "catalogCategories"
+        grid.accessibilityIdentifier = mode == .home ? "catalogGrid" : "favoritesGrid"
         grid.backgroundColor = .white
         grid.dataSource = self
         grid.delegate = self
-        grid.keyboardDismissMode = .onDrag
         grid.alwaysBounceVertical = true
         grid.refreshControl = refresh
         refresh.addAction(UIAction { [weak self] _ in self?.store.load() }, for: .valueChanged)
@@ -158,49 +149,8 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
         }
     }
 
-    func show(_ category: Category) {
-        loadViewIfNeeded()
-        navigationController?.popToRootViewController(animated: false)
-        search.searchBar.text = nil
-        strip.select(Category.allCases.firstIndex(of: category) ?? 0)
-        filter(scrollToTop: true)
-    }
-
     @objc private func returnToShop() {
-        search.isActive = false
         tabBarController?.selectedIndex = 1
-    }
-
-    @objc func startSearch() {
-        if navigationItem.searchController == nil {
-            navigationItem.searchController = search
-            navigationItem.hidesSearchBarWhenScrolling = false
-            DispatchQueue.main.async { [weak self] in
-                self?.search.isActive = true
-                self?.search.searchBar.becomeFirstResponder()
-            }
-        } else {
-            search.isActive = false
-            search.searchBar.text = nil
-            navigationItem.searchController = nil
-            filter(scrollToTop: true)
-        }
-    }
-
-    func updateSearchResults(for searchController: UISearchController) { filter(scrollToTop: true) }
-
-    private func configureSort() {
-        let options = Order.allCases.map { option in
-            UIAction(title: option.rawValue, state: option == order ? .on : .off) { [weak self] _ in
-                self?.order = option
-                self?.filter(scrollToTop: true)
-            }
-        }
-        let menu = UIMenu(options: .singleSelection, children: options)
-        let sort = UIBarButtonItem(image: UIImage(systemName: "slider.horizontal.3"), menu: menu)
-        sort.accessibilityLabel = "Sort products"
-        let magnifier = UIBarButtonItem(barButtonSystemItem: .search, target: self, action: #selector(startSearch))
-        navigationItem.rightBarButtonItems = [magnifier, sort]
     }
 
     @objc private func changed(_ note: Notification) {
@@ -217,16 +167,9 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
 
     private func filter(scrollToTop: Bool) {
         let group = Category.allCases[strip.index]
-        let query = (search.searchBar.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         items = store.products.filter { product in
             (mode == .home || store.favorites.contains(product.id)) &&
-            (group == .all || product.category == group) &&
-            (query.isEmpty || "\(product.name) \(product.subtitle)".localizedCaseInsensitiveContains(query))
-        }
-        switch order {
-        case .ascending: items.sort { $0.price < $1.price }
-        case .descending: items.sort { $0.price > $1.price }
-        case .featured: break
+            (group == .all || product.category == group)
         }
         grid.reloadData()
         if scrollToTop { grid.setContentOffset(.zero, animated: false) }
@@ -250,7 +193,7 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        let details = ProductController(product: items[indexPath.item], store: store)
+        let details = ProductController(product: items[indexPath.item], baseURL: store.remoteURL)
         navigationController?.pushViewController(details, animated: true)
     }
 

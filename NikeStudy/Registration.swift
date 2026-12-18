@@ -52,22 +52,16 @@ final class RegistrationController: UIViewController {
     private let scroll = UIScrollView()
     private let birthday = FormField("Date of Birth", symbol: "calendar", floating: false)
     private let picker = UIDatePicker()
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
-
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .black
-        let sheet = UIView()
-        sheet.backgroundColor = .white
-        sheet.layer.cornerRadius = 16
-        sheet.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
-        sheet.clipsToBounds = true
-        view.place(sheet)
+        view.backgroundColor = .white
         let cancel = UIButton(type: .system)
         cancel.setTitle("Cancel", for: .normal)
         cancel.tintColor = .systemBlue
-        cancel.addAction(UIAction { [weak self] _ in self?.navigationController?.popViewController(animated: true) },
-                         for: .touchUpInside)
+        cancel.addAction(UIAction { [weak self] _ in
+            self?.view.endEditing(true)
+            self?.dismiss(animated: true)
+        }, for: .touchUpInside)
         let site = label("accounts.nike.com", 15, .medium, lines: 1)
         let bar = UIView()
         bar.backgroundColor = .systemGray6
@@ -75,20 +69,19 @@ final class RegistrationController: UIViewController {
         bar.place(cancel)
         bar.place(site)
         bar.place(options)
-        sheet.place(bar)
-        sheet.place(scroll)
+        let footer = browserFooter()
+        view.place(bar)
+        view.place(scroll)
+        view.place(footer)
         scroll.keyboardDismissMode = .interactive
+        scroll.contentInsetAdjustmentBehavior = .never
         let margin: CGFloat = view.bounds.width < 360 ? 20 : 34
         let contents = fields()
         scroll.place(contents)
         NSLayoutConstraint.activate([
-            sheet.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            sheet.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            sheet.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
-            sheet.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            bar.leadingAnchor.constraint(equalTo: sheet.leadingAnchor),
-            bar.trailingAnchor.constraint(equalTo: sheet.trailingAnchor),
-            bar.topAnchor.constraint(equalTo: sheet.topAnchor),
+            bar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            bar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            bar.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             bar.heightAnchor.constraint(equalToConstant: 56),
             cancel.leadingAnchor.constraint(equalTo: bar.leadingAnchor, constant: 14),
             cancel.centerYAnchor.constraint(equalTo: bar.centerYAnchor),
@@ -98,17 +91,39 @@ final class RegistrationController: UIViewController {
             options.trailingAnchor.constraint(equalTo: bar.trailingAnchor, constant: -14),
             options.centerYAnchor.constraint(equalTo: bar.centerYAnchor),
             scroll.topAnchor.constraint(equalTo: bar.bottomAnchor),
-            scroll.leadingAnchor.constraint(equalTo: sheet.leadingAnchor),
-            scroll.trailingAnchor.constraint(equalTo: sheet.trailingAnchor),
-            scroll.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
+            scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scroll.bottomAnchor.constraint(equalTo: footer.topAnchor),
+            footer.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            footer.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            footer.heightAnchor.constraint(equalToConstant: 50),
+            footer.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
             contents.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 30),
-            contents.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -30),
+            contents.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -10),
             contents.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor, constant: margin),
             contents.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor, constant: -margin),
             contents.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor, constant: -2 * margin)
         ])
         NotificationCenter.default.addObserver(self, selector: #selector(revealField),
                                                name: UIResponder.keyboardDidShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(revealField),
+                                               name: UITextField.textDidBeginEditingNotification, object: nil)
+    }
+
+    // Нижняя панель из макета имитирует оформление браузера. Веб-страница не загружается.
+    private func browserFooter() -> UIView {
+        let bar = UIView()
+        bar.backgroundColor = .systemGray6
+        let back = UIImageView(image: UIImage(systemName: "chevron.left"))
+        let forward = UIImageView(image: UIImage(systemName: "chevron.right"))
+        let share = UIImageView(image: UIImage(systemName: "square.and.arrow.up"))
+        bar.tintColor = .systemBlue
+        forward.tintColor = .systemGray3
+        let row = stack([back, forward, UIView(), share], spacing: 54, axis: .horizontal)
+        row.alignment = .center
+        bar.fill(with: row, inset: 14)
+        bar.accessibilityElementsHidden = true
+        return bar
     }
 
     @objc private func revealField() {
@@ -200,11 +215,7 @@ final class RegistrationController: UIViewController {
                          UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(setDate))]
         birthday.input.inputAccessoryView = toolbar
         let birth = stack([birthday, label("    Get a Nike Member Reward on your birthday.", 12, color: .systemGray)], spacing: 7)
-        let next = pill("Continue", dark: true) { [weak self] in
-            self?.view.endEditing(true)
-            self?.navigationController?.pushViewController(IntroController(), animated: true)
-        }
-        let form = stack([logoRow, intro, code, names, hints, birth, next], spacing: 29)
+        let form = stack([logoRow, intro, code, names, hints, birth], spacing: 29)
         form.setCustomSpacing(38, after: intro)
         return form
     }

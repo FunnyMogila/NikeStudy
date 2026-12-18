@@ -37,8 +37,10 @@ final class WelcomeController: UIViewController {
                             size: 28, lineHeight: 33, width: view.bounds.width - 44)
 
         let buttons = stack([
-            pill("Join Us") { [weak self] in self?.join() },
-            pill("Sign In", outline: true) { [weak self] in self?.join() }
+            pill("Join Us") { [weak self] in self?.showRegistration() },
+            pill("Sign In", outline: true) { [weak self] in
+                self?.navigationController?.pushViewController(IntroController(), animated: true)
+            }
         ], spacing: 13, axis: .horizontal)
         buttons.distribution = .fillEqually
 
@@ -93,8 +95,11 @@ final class WelcomeController: UIViewController {
         })
     }
 
-    private func join() {
-        navigationController?.pushViewController(RegistrationController(), animated: true)
+    private func showRegistration() {
+        let form = RegistrationController()
+        form.modalPresentationStyle = .pageSheet
+        form.sheetPresentationController?.detents = [.large()]
+        present(form, animated: true)
     }
 }
 
@@ -129,8 +134,8 @@ final class IntroController: UIViewController {
                                    toItem: collage, attribute: .bottom, multiplier: (y + h / 2) / 812, constant: 0)
             ])
         }
-        view.fill(with: Shade([1, 1, 0.6, 0.14, 0, 0, 0.93, 1],
-                              positions: [0, 0.08, 0.26, 0.36, 0.46, 0.83, 0.925, 1]))
+        view.fill(with: Shade([1, 1, 0.6, 0.14, 0], positions: [0, 0.08, 0.26, 0.36, 0.46]))
+        view.fill(with: Shade([0, 0.93, 1], positions: [0.83, 0.925, 1]))
         let strip = progressStrip(0.35)
         let heading = headline("To personalize your\nexperience and\nconnect you to sport,\nwe’ve got a few\nquestions for you.",
                                size: 30, lineHeight: 39, width: view.bounds.width - 42)
@@ -204,6 +209,7 @@ final class InterestsController: UIViewController, UITableViewDataSource, UITabl
         cell.icon.image = UIImage(named: "interest\(indexPath.row + 1)")
         cell.name.text = interests[indexPath.row]
         cell.name.textColor = .white.withAlphaComponent(chosen ? 1 : 0.68)
+        cell.accessibilityIdentifier = interests[indexPath.row]
         cell.accessibilityLabel = interests[indexPath.row]
         cell.accessibilityValue = chosen ? "On" : "Off"
         let icon = UIImageView(image: UIImage(systemName: chosen ? "checkmark.circle.fill" : "circle",
