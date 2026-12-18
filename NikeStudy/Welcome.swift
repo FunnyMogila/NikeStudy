@@ -24,7 +24,7 @@ final class WelcomeController: UIViewController {
     private let mark = picture("swoosh", mode: .scaleAspectFit)
     private let content = UIView()
     private var started = false
-    override var preferredStatusBarStyle: UIStatusBarStyle { started ? .darkContent : .lightContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -90,7 +90,6 @@ final class WelcomeController: UIViewController {
             self.mark.transform = .identity
             self.background.alpha = 1
             self.content.alpha = 1
-            self.navigationController?.setNeedsStatusBarAppearanceUpdate()
         })
     }
 
@@ -171,7 +170,6 @@ final class InterestsController: UIViewController, UITableViewDataSource, UITabl
         table.separatorColor = .white.withAlphaComponent(0.24)
         table.separatorInset = .zero
         table.rowHeight = 96
-        table.contentInset.bottom = 112
         table.showsVerticalScrollIndicator = false
         table.dataSource = self
         table.delegate = self
@@ -190,7 +188,7 @@ final class InterestsController: UIViewController, UITableViewDataSource, UITabl
             table.topAnchor.constraint(equalTo: strip.bottomAnchor, constant: 10),
             table.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 32),
             table.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -32),
-            table.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            table.bottomAnchor.constraint(equalTo: next.topAnchor, constant: -16),
             next.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             next.widthAnchor.constraint(equalToConstant: 135),
             next.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -26)

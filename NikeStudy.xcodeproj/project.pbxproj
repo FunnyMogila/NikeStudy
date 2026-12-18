@@ -75,12 +75,14 @@
         0E1B54897E7407F8A8E0452E = {isa = XCConfigurationList; buildConfigurations = (23DF84AE01D57A4C013FB597, 4EE0480356F98160A6D6635A, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
         C731D07E611B612B2401A30B = {isa = XCBuildConfiguration; buildSettings = {
                 GENERATE_INFOPLIST_FILE = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 17.0;
                 PRODUCT_BUNDLE_IDENTIFIER = edu.course.NikeStudyUITests;
                 TEST_TARGET_NAME = NikeStudy;
                 LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
             }; name = Debug; };
         353C79CC18567764ED5C75AB = {isa = XCBuildConfiguration; buildSettings = {
                 GENERATE_INFOPLIST_FILE = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 17.0;
                 PRODUCT_BUNDLE_IDENTIFIER = edu.course.NikeStudyUITests;
                 TEST_TARGET_NAME = NikeStudy;
                 LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";

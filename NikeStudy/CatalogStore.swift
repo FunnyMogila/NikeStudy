@@ -98,7 +98,11 @@ final class CatalogStore: NSObject {
                 products = (try? Product.decode(data)) ?? []
                 remoteURL = nil
             }
-            print("Catalog: request failed, showing \(products.count) available items")
+            if endpoint == nil {
+                print("Catalog: \(products.count) bundled items (offline mode)")
+            } else {
+                print("Catalog: request failed, showing \(products.count) available items")
+            }
         }
         loading = false
         notify()
@@ -135,6 +139,7 @@ final class ProductPhoto: UIView {
         task = nil
         current = nil
         image.image = nil
+        image.alpha = 1
         spinner.stopAnimating()
     }
 
@@ -157,16 +162,22 @@ final class ProductPhoto: UIView {
         }
         spinner.startAnimating()
         let display: (Data?) -> Void = { [weak self] data in
-            let photo = data.flatMap { UIImage(data: $0) } ?? UIImage(contentsOfFile: local.path)
-            let decoded = photo?.preparingForDisplay() ?? photo
+            // PNG каталога загружаются напрямую. Повторная подготовка через
+            // preparingForDisplay() даёт ошибку декомпрессии -17102 в симуляторе.
+            let downloaded = data.flatMap { UIImage(data: $0) }
+            let photo = downloaded ?? UIImage(contentsOfFile: local.path)
             DispatchQueue.main.async {
                 guard let self = self, self.current == url else { return }
                 self.spinner.stopAnimating()
                 self.task = nil
-                self.image.image = decoded ?? UIImage(systemName: "photo")
-                if let decoded = decoded, (url.isFileURL || data != nil) {
-                    Self.cache.setObject(decoded, forKey: url as NSURL)
+                self.image.image = photo ?? UIImage(systemName: "photo")
+                if let photo = photo, url.isFileURL || downloaded != nil {
+                    Self.cache.setObject(photo, forKey: url as NSURL)
                 }
+                #if DEBUG
+                let source = downloaded != nil ? "HTTP" : (photo == nil ? "missing" : "bundle")
+                print("Photo: \(url.lastPathComponent) via \(source)")
+                #endif
                 if !url.isFileURL {
                     self.image.alpha = 0
                     UIView.animate(withDuration: 0.2) { self.image.alpha = 1 }

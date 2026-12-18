@@ -20,7 +20,7 @@
     <key>UIUserInterfaceStyle</key><string>Light</string>
     <key>UISupportedInterfaceOrientations</key>
     <array><string>UIInterfaceOrientationPortrait</string></array>
-    <key>CatalogURL</key><string>http://127.0.0.1:8765/products.json</string>
+    <key>CatalogURL</key><string>https://raw.githubusercontent.com/FunnyMogila/NikeStudy/main/Catalog/products.json</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsLocalNetworking</key><true/>

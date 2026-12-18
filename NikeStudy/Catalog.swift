@@ -102,7 +102,7 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = mode == .home ? "Best Sellers" : "Favorites"
+        navigationItem.title = mode == .home ? "Best Sellers" : "Favorites"
         if mode == .home {
             navigationItem.leftBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "chevron.left"),
                                                                style: .plain, target: self, action: #selector(returnToShop))
@@ -193,11 +193,11 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
         let options = Order.allCases.map { option in
             UIAction(title: option.rawValue, state: option == order ? .on : .off) { [weak self] _ in
                 self?.order = option
-                self?.configureSort()
                 self?.filter(scrollToTop: true)
             }
         }
-        let sort = UIBarButtonItem(image: UIImage(systemName: "slider.horizontal.3"), menu: UIMenu(children: options))
+        let menu = UIMenu(options: .singleSelection, children: options)
+        let sort = UIBarButtonItem(image: UIImage(systemName: "slider.horizontal.3"), menu: menu)
         sort.accessibilityLabel = "Sort products"
         let magnifier = UIBarButtonItem(barButtonSystemItem: .search, target: self, action: #selector(startSearch))
         navigationItem.rightBarButtonItems = [magnifier, sort]
