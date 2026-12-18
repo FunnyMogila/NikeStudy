@@ -1,0 +1,114 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        BF26DEF2E33C3E5407B443E4 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App.swift"; sourceTree = "<group>"; };
+        0FFA1D40DEF7E7B6DD040D9A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Catalog.swift"; sourceTree = "<group>"; };
+        23D26C64CBF6009D3682296C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogStore.swift"; sourceTree = "<group>"; };
+        48552B55103094C741647264 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Components.swift"; sourceTree = "<group>"; };
+        377309B1E745EA826AFA4815 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProductController.swift"; sourceTree = "<group>"; };
+        63F35B7C5DDA811BAD7B78BA = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Registration.swift"; sourceTree = "<group>"; };
+        353B19328868F5710E9B8E1A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shop.swift"; sourceTree = "<group>"; };
+        EC0F3FAA532DCFF5EE3A2D6A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Welcome.swift"; sourceTree = "<group>"; };
+        DA252FBC264BD8B2C03B20BC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StoreFlowTests.swift"; sourceTree = "<group>"; };
+        F1275B7C91A6F056CF6EB620 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+        2E44AE91F16BD689DBFF9CA7 = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "LaunchScreen.storyboard"; sourceTree = "<group>"; };
+        7F73A2F281C9892514C0BB93 = {isa = PBXFileReference; lastKnownFileType = folder; path = "Catalog"; sourceTree = "<group>"; };
+        1426CF2222FEDA47CF1EDBF5 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "NikeStudy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+        6220F407A611D6A3B1162AC7 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = "NikeStudyUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+        FB8B6E2491EF5F3C3216AC68 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+        BCE16DD0260827ECF338C787 = {isa = PBXGroup; children = (BF26DEF2E33C3E5407B443E4, 0FFA1D40DEF7E7B6DD040D9A, 23D26C64CBF6009D3682296C, 48552B55103094C741647264, 377309B1E745EA826AFA4815, 63F35B7C5DDA811BAD7B78BA, 353B19328868F5710E9B8E1A, EC0F3FAA532DCFF5EE3A2D6A, F1275B7C91A6F056CF6EB620, 2E44AE91F16BD689DBFF9CA7, FB8B6E2491EF5F3C3216AC68, ); path = "NikeStudy"; sourceTree = "<group>"; };
+        04D13FD0AA6F0197CF2C9990 = {isa = PBXGroup; children = (DA252FBC264BD8B2C03B20BC, ); path = "NikeStudyUITests"; sourceTree = "<group>"; };
+        FBDC4F23F93125BBEEAE800C = {isa = PBXGroup; children = (1426CF2222FEDA47CF1EDBF5, 6220F407A611D6A3B1162AC7, ); name = Products; sourceTree = "<group>"; };
+        DC76E9F0C0006E8F919E0C51 = {isa = PBXGroup; children = (BCE16DD0260827ECF338C787, 7F73A2F281C9892514C0BB93, 04D13FD0AA6F0197CF2C9990, FBDC4F23F93125BBEEAE800C, ); sourceTree = "<group>"; };
+        7A7D1351278AC16DE9D87333 = {isa = XCBuildConfiguration; buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                SDKROOT = iphoneos;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = 1;
+                CODE_SIGN_STYLE = Automatic;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                CURRENT_PROJECT_VERSION = 1;
+                MARKETING_VERSION = 1.0;
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+                DEBUG_INFORMATION_FORMAT = dwarf;
+                ENABLE_TESTABILITY = YES;
+                ONLY_ACTIVE_ARCH = YES;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+            }; name = Debug; };
+        DBF4D84DF91AD4B9BACD65DE = {isa = XCBuildConfiguration; buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                SDKROOT = iphoneos;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = 1;
+                CODE_SIGN_STYLE = Automatic;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                CURRENT_PROJECT_VERSION = 1;
+                MARKETING_VERSION = 1.0;
+                SWIFT_COMPILATION_MODE = wholemodule;
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+                VALIDATE_PRODUCT = YES;
+            }; name = Release; };
+        54CD82A238A8975A4588F7BE = {isa = XCConfigurationList; buildConfigurations = (7A7D1351278AC16DE9D87333, DBF4D84DF91AD4B9BACD65DE, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        23DF84AE01D57A4C013FB597 = {isa = XCBuildConfiguration; buildSettings = {
+                INFOPLIST_FILE = NikeStudy/Info.plist;
+                PRODUCT_BUNDLE_IDENTIFIER = edu.course.NikeStudy;
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+                SUPPORTS_MACCATALYST = NO;
+            }; name = Debug; };
+        4EE0480356F98160A6D6635A = {isa = XCBuildConfiguration; buildSettings = {
+                INFOPLIST_FILE = NikeStudy/Info.plist;
+                PRODUCT_BUNDLE_IDENTIFIER = edu.course.NikeStudy;
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+                SUPPORTS_MACCATALYST = NO;
+            }; name = Release; };
+        0E1B54897E7407F8A8E0452E = {isa = XCConfigurationList; buildConfigurations = (23DF84AE01D57A4C013FB597, 4EE0480356F98160A6D6635A, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        C731D07E611B612B2401A30B = {isa = XCBuildConfiguration; buildSettings = {
+                GENERATE_INFOPLIST_FILE = YES;
+                PRODUCT_BUNDLE_IDENTIFIER = edu.course.NikeStudyUITests;
+                TEST_TARGET_NAME = NikeStudy;
+                LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+            }; name = Debug; };
+        353C79CC18567764ED5C75AB = {isa = XCBuildConfiguration; buildSettings = {
+                GENERATE_INFOPLIST_FILE = YES;
+                PRODUCT_BUNDLE_IDENTIFIER = edu.course.NikeStudyUITests;
+                TEST_TARGET_NAME = NikeStudy;
+                LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+            }; name = Release; };
+        D030D0289EDBC4EFF4114D84 = {isa = XCConfigurationList; buildConfigurations = (C731D07E611B612B2401A30B, 353C79CC18567764ED5C75AB, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        17CC3AAB7C1C6F0BF9912AF9 = {isa = PBXBuildFile; fileRef = BF26DEF2E33C3E5407B443E4; };
+        559F243DAA6E1DD7865E9C29 = {isa = PBXBuildFile; fileRef = 0FFA1D40DEF7E7B6DD040D9A; };
+        26C32A22D3CDAFC41EED1B6F = {isa = PBXBuildFile; fileRef = 23D26C64CBF6009D3682296C; };
+        85933F6FB057E23DE60370C4 = {isa = PBXBuildFile; fileRef = 48552B55103094C741647264; };
+        4D7264CAF546A7790F56CDE1 = {isa = PBXBuildFile; fileRef = 377309B1E745EA826AFA4815; };
+        ABE7175C15BF9A2CDF2AB01F = {isa = PBXBuildFile; fileRef = 63F35B7C5DDA811BAD7B78BA; };
+        86DAECAB3A8CED95F18BC40B = {isa = PBXBuildFile; fileRef = 353B19328868F5710E9B8E1A; };
+        B8B381C5378AEBCEAE73887B = {isa = PBXBuildFile; fileRef = EC0F3FAA532DCFF5EE3A2D6A; };
+        4034DDD83CE7F7D6E019C743 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (17CC3AAB7C1C6F0BF9912AF9, 559F243DAA6E1DD7865E9C29, 26C32A22D3CDAFC41EED1B6F, 85933F6FB057E23DE60370C4, 4D7264CAF546A7790F56CDE1, ABE7175C15BF9A2CDF2AB01F, 86DAECAB3A8CED95F18BC40B, B8B381C5378AEBCEAE73887B, ); runOnlyForDeploymentPostprocessing = 0; };
+        E3922078105716C017EA8A73 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        78D3ED12AFCA7E406DA33E00 = {isa = PBXBuildFile; fileRef = F1275B7C91A6F056CF6EB620; };
+        0DE7D8EA31274CD7A0656C73 = {isa = PBXBuildFile; fileRef = 2E44AE91F16BD689DBFF9CA7; };
+        6100BCEF8DF3A874F2EE17C1 = {isa = PBXBuildFile; fileRef = 7F73A2F281C9892514C0BB93; };
+        26039025E8E9FA2FA9180524 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (78D3ED12AFCA7E406DA33E00, 0DE7D8EA31274CD7A0656C73, 6100BCEF8DF3A874F2EE17C1, ); runOnlyForDeploymentPostprocessing = 0; };
+        8929F0F3E5553517CE260DCD = {isa = PBXNativeTarget; buildConfigurationList = 0E1B54897E7407F8A8E0452E; buildPhases = (4034DDD83CE7F7D6E019C743, E3922078105716C017EA8A73, 26039025E8E9FA2FA9180524, ); buildRules = (); dependencies = (); name = NikeStudy; productName = NikeStudy; productReference = 1426CF2222FEDA47CF1EDBF5; productType = "com.apple.product-type.application"; };
+        D799BAE6088A90139B415FCC = {isa = PBXContainerItemProxy; containerPortal = 98F54143AB4E86B28C3AFEE0; proxyType = 1; remoteGlobalIDString = 8929F0F3E5553517CE260DCD; remoteInfo = NikeStudy; };
+        E9FAD0C6CD43534327C0AF90 = {isa = PBXTargetDependency; target = 8929F0F3E5553517CE260DCD; targetProxy = D799BAE6088A90139B415FCC; };
+        1FAEE4153276F46A179E5477 = {isa = PBXBuildFile; fileRef = DA252FBC264BD8B2C03B20BC; };
+        7C7E39EFF9C47D6A6A02D584 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (1FAEE4153276F46A179E5477, ); runOnlyForDeploymentPostprocessing = 0; };
+        15FE019D4E5E58CF53AC2626 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        759105068767776EEAD6C343 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        82F9BAEDA73FC8103C43AD52 = {isa = PBXNativeTarget; buildConfigurationList = D030D0289EDBC4EFF4114D84; buildPhases = (7C7E39EFF9C47D6A6A02D584, 15FE019D4E5E58CF53AC2626, 759105068767776EEAD6C343, ); buildRules = (); dependencies = (E9FAD0C6CD43534327C0AF90, ); name = NikeStudyUITests; productName = NikeStudyUITests; productReference = 6220F407A611D6A3B1162AC7; productType = "com.apple.product-type.bundle.ui-testing"; };
+        98F54143AB4E86B28C3AFEE0 = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 1600; TargetAttributes = { 8929F0F3E5553517CE260DCD = { CreatedOnToolsVersion = 16.0; }; 82F9BAEDA73FC8103C43AD52 = { CreatedOnToolsVersion = 16.0; TestTargetID = 8929F0F3E5553517CE260DCD; }; }; }; buildConfigurationList = 54CD82A238A8975A4588F7BE; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = DC76E9F0C0006E8F919E0C51; productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = ""; targets = (8929F0F3E5553517CE260DCD, 82F9BAEDA73FC8103C43AD52, ); };
+    };
+    rootObject = 98F54143AB4E86B28C3AFEE0;
+}

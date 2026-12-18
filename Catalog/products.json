@@ -1,0 +1,191 @@
+[
+  {
+    "id": "elite",
+    "name": "Nike Elite Pro",
+    "subtitle": "Basketball Backpack (32L)",
+    "category": "Accessories & Equipment",
+    "price": 85,
+    "badge": "Sold Out",
+    "colors": 3,
+    "photos": [
+      "elite.png"
+    ]
+  },
+  {
+    "id": "heritage",
+    "name": "Nike Heritage",
+    "subtitle": "Basketball Backpack (32L)",
+    "category": "Accessories & Equipment",
+    "price": 40.97,
+    "badge": "Sold Out",
+    "colors": 4,
+    "photos": [
+      "heritage.png"
+    ]
+  },
+  {
+    "id": "jordanbag",
+    "name": "Jordan Jumpman",
+    "subtitle": "Backpack",
+    "category": "Accessories & Equipment",
+    "price": 55,
+    "badge": "Sold Out",
+    "photos": [
+      "jordanbag.png"
+    ]
+  },
+  {
+    "id": "crossbag",
+    "name": "Nike Heritage",
+    "subtitle": "Crossbody Bag",
+    "category": "Accessories & Equipment",
+    "price": 28,
+    "badge": "Sold Out",
+    "photos": [
+      "crossbag.png"
+    ]
+  },
+  {
+    "id": "red",
+    "name": "Jordan Essentials",
+    "subtitle": "Men’s Fleece Pullover Hoodie",
+    "category": "Hoodies & Pullovers",
+    "price": 60,
+    "colors": 5,
+    "photos": [
+      "red.png"
+    ]
+  },
+  {
+    "id": "blue",
+    "name": "Jordan Essentials",
+    "subtitle": "Men’s Fleece Pullover",
+    "category": "Hoodies & Pullovers",
+    "price": 60,
+    "colors": 6,
+    "photos": [
+      "blue.png"
+    ]
+  },
+  {
+    "id": "black",
+    "name": "Jordan Essentials Statement",
+    "subtitle": "Men’s Pullover Hoodie",
+    "category": "Hoodies & Pullovers",
+    "price": 75,
+    "photos": [
+      "black.png"
+    ]
+  },
+  {
+    "id": "joggers",
+    "name": "Jordan Essentials",
+    "subtitle": "Men’s Woven Pants",
+    "category": "Pants",
+    "price": 55,
+    "photos": [
+      "joggers.png"
+    ]
+  },
+  {
+    "id": "therma",
+    "name": "Nike Therma",
+    "subtitle": "Men’s Pullover Training Hoodie",
+    "category": "Hoodies & Pullovers",
+    "price": 33.97,
+    "badge": "Bestseller",
+    "photos": [
+      "therma.png"
+    ]
+  },
+  {
+    "id": "clubpants",
+    "name": "Nike Sportswear Club Fleece",
+    "subtitle": "Men’s Pants",
+    "category": "Pants",
+    "price": 33.97,
+    "badge": "Bestseller",
+    "photos": [
+      "clubpants.png"
+    ]
+  },
+  {
+    "id": "club",
+    "name": "Nike Sportswear Club",
+    "subtitle": "Men’s Pullover Hoodie",
+    "category": "Hoodies & Pullovers",
+    "price": 55,
+    "badge": "Bestseller",
+    "photos": [
+      "club.png"
+    ]
+  },
+  {
+    "id": "miler",
+    "name": "Nike Dri-FIT Miler",
+    "subtitle": "Men’s Running Tank",
+    "category": "Tops & T-Shirts",
+    "price": 30,
+    "badge": "Bestseller",
+    "photos": [
+      "miler.png"
+    ]
+  },
+  {
+    "id": "flex",
+    "name": "Nike Flex Experience Run 10",
+    "subtitle": "Women’s Road Running Shoes",
+    "category": "Shoes",
+    "price": 65,
+    "badge": "Bestseller",
+    "photos": [
+      "flex.png"
+    ]
+  },
+  {
+    "id": "down",
+    "name": "Nike Downshifter 11",
+    "subtitle": "Men’s Road Running Shoes (Extra Wide)",
+    "category": "Shoes",
+    "price": 54.97,
+    "badge": "Unavailable",
+    "photos": [
+      "down.png"
+    ]
+  },
+  {
+    "id": "legend",
+    "name": "Nike Legend Essential 2",
+    "subtitle": "Men’s Training Shoes",
+    "category": "Shoes",
+    "price": 60,
+    "badge": "Bestseller",
+    "photos": [
+      "legend.png"
+    ]
+  },
+  {
+    "id": "bella",
+    "name": "Nike Air Max Bella TR 4",
+    "subtitle": "Women’s Training Shoes",
+    "category": "Shoes",
+    "price": 85,
+    "badge": "Unavailable",
+    "photos": [
+      "bella.png"
+    ]
+  },
+  {
+    "id": "forceBlack",
+    "name": "Nike Air Force 1 ’07",
+    "subtitle": "Men’s Shoes",
+    "category": "Shoes",
+    "price": 115,
+    "colors": 2,
+    "coverIndex": 1,
+    "photos": [
+      "forceWhite.png",
+      "forceBlack.png"
+    ]
+  }
+]
