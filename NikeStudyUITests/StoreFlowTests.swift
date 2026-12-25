@@ -59,6 +59,39 @@ final class StoreFlowTests: XCTestCase {
         XCTAssertLessThanOrEqual(last.frame.maxY, app.buttons["Next"].frame.minY)
     }
 
+    func testScrollCollageAndSwipeBetweenPages() {
+        let app = launchApp()
+        app.buttons["Sign In"].tap()
+        let collage = app.scrollViews["introCollage"]
+        let start = app.buttons["Get Started"]
+        let progress = app.descendants(matching: .any)["onboardingProgress"].firstMatch
+        XCTAssertTrue(collage.waitForExistence(timeout: 5))
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        XCTAssertEqual(progress.value as? String, "35%")
+        let startFrame = start.frame
+        let photo = app.images["collagePhoto"]
+        XCTAssertTrue(photo.waitForExistence(timeout: 5))
+        let initialY = photo.frame.midY
+        collage.swipeUp()
+        XCTAssertLessThan(photo.frame.midY, initialY - 30)
+        XCTAssertEqual(start.frame, startFrame)
+        XCTAssertEqual(progress.value as? String, "35%")
+
+        collage.swipeLeft()
+        let airMax = app.tables.cells["Air Max"]
+        XCTAssertTrue(airMax.waitForExistence(timeout: 5))
+        XCTAssertEqual(progress.value as? String, "45%")
+        airMax.tap()
+        XCTAssertEqual(airMax.value as? String, "On")
+        app.tables.firstMatch.swipeRight()
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        XCTAssertEqual(progress.value as? String, "35%")
+        start.tap()
+        XCTAssertTrue(airMax.waitForExistence(timeout: 5))
+        XCTAssertEqual(airMax.value as? String, "On")
+        XCTAssertEqual(progress.value as? String, "45%")
+    }
+
     func testOnboardingCatalogAndFavorites() {
         let app = launchApp()
         openShop(app)

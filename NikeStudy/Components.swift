@@ -50,18 +50,13 @@ func navigationArtwork(_ symbol: String) -> UIBarButtonItem {
     return UIBarButtonItem(customView: image)
 }
 
-func pill(_ title: String, outline: Bool = false, action: @escaping () -> Void) -> UIButton {
-    let button = UIButton(type: .system)
-    button.setTitle(title, for: .normal)
+func stylePill(_ button: UIButton, outline: Bool = false) {
     button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
     button.setTitleColor(outline ? .white : .black, for: .normal)
     button.backgroundColor = outline ? .clear : .white
     button.layer.cornerRadius = 25
     button.layer.borderWidth = outline ? 1 : 0
     button.layer.borderColor = UIColor.white.cgColor
-    button.heightAnchor.constraint(equalToConstant: 50).isActive = true
-    button.addAction(UIAction { _ in action() }, for: .touchUpInside)
-    return button
 }
 
 final class Shade: UIView {
@@ -76,25 +71,6 @@ final class Shade: UIView {
     }
 
     required init?(coder: NSCoder) { fatalError() }
-}
-
-func progressStrip(_ fraction: CGFloat, width: CGFloat = 166) -> UIView {
-    let track = UIView()
-    track.backgroundColor = .white.withAlphaComponent(0.35)
-    track.layer.cornerRadius = 2
-    let fill = UIView()
-    fill.backgroundColor = .white
-    fill.layer.cornerRadius = 2
-    track.place(fill)
-    NSLayoutConstraint.activate([
-        track.heightAnchor.constraint(equalToConstant: 4),
-        track.widthAnchor.constraint(equalToConstant: width),
-        fill.widthAnchor.constraint(equalTo: track.widthAnchor, multiplier: fraction),
-        fill.heightAnchor.constraint(equalTo: track.heightAnchor),
-        fill.leadingAnchor.constraint(equalTo: track.leadingAnchor),
-        fill.topAnchor.constraint(equalTo: track.topAnchor)
-    ])
-    return track
 }
 
 // Одна и та же полоса работает для разделов Shop и для фильтров каталога.

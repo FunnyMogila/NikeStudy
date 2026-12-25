@@ -49,29 +49,36 @@ private final class FormField: UIView {
 }
 
 final class RegistrationController: UIViewController {
+    @IBOutlet private weak var bar: UIView!
     private let scroll = UIScrollView()
+    private var animatedForm = false
     private let birthday = FormField("Date of Birth", symbol: "calendar", floating: false)
     private let picker = UIDatePicker()
 
+    @IBAction private func cancel(_ sender: UIButton) {
+        view.endEditing(true)
+        dismiss(animated: true)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard !animatedForm else { return }
+        animatedForm = true
+        guard !UIAccessibility.isReduceMotionEnabled else {
+            scroll.alpha = 1
+            return
+        }
+        scroll.transform = CGAffineTransform(translationX: 0, y: 18)
+        UIView.animate(withDuration: 0.32, delay: 0, options: [.curveEaseOut, .allowUserInteraction]) {
+            self.scroll.alpha = 1
+            self.scroll.transform = .identity
+        }
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
-        let cancel = UIButton(type: .system)
-        cancel.setTitle("Cancel", for: .normal)
-        cancel.tintColor = .systemBlue
-        cancel.addAction(UIAction { [weak self] _ in
-            self?.view.endEditing(true)
-            self?.dismiss(animated: true)
-        }, for: .touchUpInside)
-        let site = label("accounts.nike.com", 15, .medium, lines: 1)
-        let bar = UIView()
-        bar.backgroundColor = .systemGray6
-        let options = label("aA   ↻", 16, color: .systemBlue)
-        bar.place(cancel)
-        bar.place(site)
-        bar.place(options)
+        if !UIAccessibility.isReduceMotionEnabled { scroll.alpha = 0 }
         let footer = browserFooter()
-        view.place(bar)
         view.place(scroll)
         view.place(footer)
         scroll.keyboardDismissMode = .interactive
@@ -86,17 +93,6 @@ final class RegistrationController: UIViewController {
         let fillAvailableSpace = scroll.bottomAnchor.constraint(equalTo: footer.topAnchor)
         fillAvailableSpace.priority = .defaultHigh
         NSLayoutConstraint.activate([
-            bar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            bar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            bar.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            bar.heightAnchor.constraint(equalToConstant: 56),
-            cancel.leadingAnchor.constraint(equalTo: bar.leadingAnchor, constant: 14),
-            cancel.centerYAnchor.constraint(equalTo: bar.centerYAnchor),
-            cancel.heightAnchor.constraint(equalToConstant: 44),
-            site.centerXAnchor.constraint(equalTo: bar.centerXAnchor),
-            site.centerYAnchor.constraint(equalTo: bar.centerYAnchor),
-            options.trailingAnchor.constraint(equalTo: bar.trailingAnchor, constant: -14),
-            options.centerYAnchor.constraint(equalTo: bar.centerYAnchor),
             scroll.topAnchor.constraint(equalTo: bar.bottomAnchor),
             scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),

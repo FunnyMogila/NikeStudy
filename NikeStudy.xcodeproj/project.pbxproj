@@ -4,6 +4,14 @@
     classes = {};
     objectVersion = 56;
     objects = {
+        6ED54B1274F86F38640EA23E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StoreTabs.swift"; sourceTree = "<group>"; };
+        8626DFB1F9364BDD53D5D01D = {isa = PBXBuildFile; fileRef = 6ED54B1274F86F38640EA23E; };
+        D46D74D201B179EBC6223F49 = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Store.storyboard"; sourceTree = "<group>"; };
+        3C469145967B815315002381 = {isa = PBXBuildFile; fileRef = D46D74D201B179EBC6223F49; };
+        AFC89ADCAFC05E4B5F4293C8 = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Main.storyboard"; sourceTree = "<group>"; };
+        9245E4B37A720FF24658BEFF = {isa = PBXBuildFile; fileRef = AFC89ADCAFC05E4B5F4293C8; };
+        AF0D068B21978814FB10D024 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Onboarding.swift"; sourceTree = "<group>"; };
+        A52B28A5577B5DB1C845E9D7 = {isa = PBXBuildFile; fileRef = AF0D068B21978814FB10D024; };
         BF26DEF2E33C3E5407B443E4 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App.swift"; sourceTree = "<group>"; };
         0FFA1D40DEF7E7B6DD040D9A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Catalog.swift"; sourceTree = "<group>"; };
         23D26C64CBF6009D3682296C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogStore.swift"; sourceTree = "<group>"; };
@@ -19,7 +27,7 @@
         1426CF2222FEDA47CF1EDBF5 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "NikeStudy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
         6220F407A611D6A3B1162AC7 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = "NikeStudyUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
         FB8B6E2491EF5F3C3216AC68 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
-        BCE16DD0260827ECF338C787 = {isa = PBXGroup; children = (BF26DEF2E33C3E5407B443E4, 0FFA1D40DEF7E7B6DD040D9A, 23D26C64CBF6009D3682296C, 48552B55103094C741647264, 377309B1E745EA826AFA4815, 63F35B7C5DDA811BAD7B78BA, 353B19328868F5710E9B8E1A, EC0F3FAA532DCFF5EE3A2D6A, F1275B7C91A6F056CF6EB620, 2E44AE91F16BD689DBFF9CA7, FB8B6E2491EF5F3C3216AC68, ); path = "NikeStudy"; sourceTree = "<group>"; };
+        BCE16DD0260827ECF338C787 = {isa = PBXGroup; children = (BF26DEF2E33C3E5407B443E4, AF0D068B21978814FB10D024, AFC89ADCAFC05E4B5F4293C8, D46D74D201B179EBC6223F49, 6ED54B1274F86F38640EA23E, 0FFA1D40DEF7E7B6DD040D9A, 23D26C64CBF6009D3682296C, 48552B55103094C741647264, 377309B1E745EA826AFA4815, 63F35B7C5DDA811BAD7B78BA, 353B19328868F5710E9B8E1A, EC0F3FAA532DCFF5EE3A2D6A, F1275B7C91A6F056CF6EB620, 2E44AE91F16BD689DBFF9CA7, FB8B6E2491EF5F3C3216AC68, ); path = "NikeStudy"; sourceTree = "<group>"; };
         04D13FD0AA6F0197CF2C9990 = {isa = PBXGroup; children = (DA252FBC264BD8B2C03B20BC, ); path = "NikeStudyUITests"; sourceTree = "<group>"; };
         FBDC4F23F93125BBEEAE800C = {isa = PBXGroup; children = (1426CF2222FEDA47CF1EDBF5, 6220F407A611D6A3B1162AC7, ); name = Products; sourceTree = "<group>"; };
         DC76E9F0C0006E8F919E0C51 = {isa = PBXGroup; children = (BCE16DD0260827ECF338C787, 7F73A2F281C9892514C0BB93, 04D13FD0AA6F0197CF2C9990, FBDC4F23F93125BBEEAE800C, ); sourceTree = "<group>"; };
@@ -96,12 +104,12 @@
         ABE7175C15BF9A2CDF2AB01F = {isa = PBXBuildFile; fileRef = 63F35B7C5DDA811BAD7B78BA; };
         86DAECAB3A8CED95F18BC40B = {isa = PBXBuildFile; fileRef = 353B19328868F5710E9B8E1A; };
         B8B381C5378AEBCEAE73887B = {isa = PBXBuildFile; fileRef = EC0F3FAA532DCFF5EE3A2D6A; };
-        4034DDD83CE7F7D6E019C743 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (17CC3AAB7C1C6F0BF9912AF9, 559F243DAA6E1DD7865E9C29, 26C32A22D3CDAFC41EED1B6F, 85933F6FB057E23DE60370C4, 4D7264CAF546A7790F56CDE1, ABE7175C15BF9A2CDF2AB01F, 86DAECAB3A8CED95F18BC40B, B8B381C5378AEBCEAE73887B, ); runOnlyForDeploymentPostprocessing = 0; };
+        4034DDD83CE7F7D6E019C743 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (17CC3AAB7C1C6F0BF9912AF9, A52B28A5577B5DB1C845E9D7, 8626DFB1F9364BDD53D5D01D, 559F243DAA6E1DD7865E9C29, 26C32A22D3CDAFC41EED1B6F, 85933F6FB057E23DE60370C4, 4D7264CAF546A7790F56CDE1, ABE7175C15BF9A2CDF2AB01F, 86DAECAB3A8CED95F18BC40B, B8B381C5378AEBCEAE73887B, ); runOnlyForDeploymentPostprocessing = 0; };
         E3922078105716C017EA8A73 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
         78D3ED12AFCA7E406DA33E00 = {isa = PBXBuildFile; fileRef = F1275B7C91A6F056CF6EB620; };
         0DE7D8EA31274CD7A0656C73 = {isa = PBXBuildFile; fileRef = 2E44AE91F16BD689DBFF9CA7; };
         6100BCEF8DF3A874F2EE17C1 = {isa = PBXBuildFile; fileRef = 7F73A2F281C9892514C0BB93; };
-        26039025E8E9FA2FA9180524 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (78D3ED12AFCA7E406DA33E00, 0DE7D8EA31274CD7A0656C73, 6100BCEF8DF3A874F2EE17C1, ); runOnlyForDeploymentPostprocessing = 0; };
+        26039025E8E9FA2FA9180524 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (78D3ED12AFCA7E406DA33E00, 9245E4B37A720FF24658BEFF, 3C469145967B815315002381, 0DE7D8EA31274CD7A0656C73, 6100BCEF8DF3A874F2EE17C1, ); runOnlyForDeploymentPostprocessing = 0; };
         8929F0F3E5553517CE260DCD = {isa = PBXNativeTarget; buildConfigurationList = 0E1B54897E7407F8A8E0452E; buildPhases = (4034DDD83CE7F7D6E019C743, E3922078105716C017EA8A73, 26039025E8E9FA2FA9180524, ); buildRules = (); dependencies = (); name = NikeStudy; productName = NikeStudy; productReference = 1426CF2222FEDA47CF1EDBF5; productType = "com.apple.product-type.application"; };
         D799BAE6088A90139B415FCC = {isa = PBXContainerItemProxy; containerPortal = 98F54143AB4E86B28C3AFEE0; proxyType = 1; remoteGlobalIDString = 8929F0F3E5553517CE260DCD; remoteInfo = NikeStudy; };
         E9FAD0C6CD43534327C0AF90 = {isa = PBXTargetDependency; target = 8929F0F3E5553517CE260DCD; targetProxy = D799BAE6088A90139B415FCC; };

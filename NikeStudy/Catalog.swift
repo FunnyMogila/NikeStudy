@@ -76,67 +76,41 @@ private final class ProductCell: UICollectionViewCell {
 
 final class CatalogController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     enum Mode { case home, favorites }
-    private let store: CatalogStore
-    private let mode: Mode
+    @IBOutlet private weak var grid: UICollectionView!
+    @IBOutlet private weak var message: UILabel!
+    @IBOutlet private weak var spinner: UIActivityIndicatorView!
+    @IBOutlet private weak var categoryContainer: UIView?
+    // Только у Home есть полоса категорий. Favorites показывает все сохранённые товары.
+    private var mode: Mode { categoryContainer == nil ? .favorites : .home }
+    private var store: CatalogStore!
     private var items: [Product] = []
     private let strip = CategoryStrip(Category.allCases.map(\.rawValue), spacing: 32, inset: 18)
-    private let grid = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
     private let refresh = UIRefreshControl()
-    private let message = label("", 17, .medium, color: .secondaryLabel)
-    private let spinner = UIActivityIndicatorView(style: .large)
     private var lastWidth: CGFloat = 0
-
-    init(store: CatalogStore, mode: Mode) {
-        self.store = store
-        self.mode = mode
-        super.init(nibName: nil, bundle: nil)
-    }
-
-    required init?(coder: NSCoder) { fatalError() }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = mode == .home ? "Best Sellers" : "Favorites"
-        if mode == .home {
+        guard let tabs = tabBarController as? StoreTabs else {
+            preconditionFailure("CatalogController requires StoreTabs")
+        }
+        store = tabs.store
+        if let categoryContainer = categoryContainer {
+            categoryContainer.fill(with: strip)
+            strip.accessibilityIdentifier = "catalogCategories"
+            strip.onSelect = { [weak self] _ in self?.filter(scrollToTop: true) }
             navigationItem.leftBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "chevron.left"),
                                                                style: .plain, target: self, action: #selector(returnToShop))
             navigationItem.leftBarButtonItem?.accessibilityLabel = "Return to Shop"
             navigationItem.rightBarButtonItems = [navigationArtwork("magnifyingglass"),
                                                    navigationArtwork("slider.horizontal.3")]
         }
-        view.backgroundColor = .white
-        strip.accessibilityIdentifier = "catalogCategories"
         grid.accessibilityIdentifier = mode == .home ? "catalogGrid" : "favoritesGrid"
-        grid.backgroundColor = .white
         grid.dataSource = self
         grid.delegate = self
-        grid.alwaysBounceVertical = true
         grid.refreshControl = refresh
         refresh.addAction(UIAction { [weak self] _ in self?.store.load() }, for: .valueChanged)
         grid.register(ProductCell.self, forCellWithReuseIdentifier: "product")
-        view.place(strip)
-        view.place(grid)
-        message.textAlignment = .center
-        message.isUserInteractionEnabled = false
-        view.place(message)
-        view.place(spinner)
-        NSLayoutConstraint.activate([
-            strip.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            strip.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            strip.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            strip.heightAnchor.constraint(equalToConstant: mode == .favorites ? 0 : 60),
-            grid.topAnchor.constraint(equalTo: strip.bottomAnchor),
-            grid.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            grid.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            grid.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            message.centerXAnchor.constraint(equalTo: grid.centerXAnchor),
-            message.centerYAnchor.constraint(equalTo: grid.centerYAnchor),
-            message.widthAnchor.constraint(equalTo: grid.widthAnchor, multiplier: 0.8),
-            spinner.centerXAnchor.constraint(equalTo: grid.centerXAnchor),
-            spinner.centerYAnchor.constraint(equalTo: grid.centerYAnchor)
-        ])
-        strip.isHidden = mode == .favorites
-        strip.onSelect = { [weak self] _ in self?.filter(scrollToTop: true) }
+        message.textColor = .secondaryLabel
         NotificationCenter.default.addObserver(self, selector: #selector(changed), name: CatalogStore.changed, object: store)
         filter(scrollToTop: false)
     }
@@ -193,23 +167,24 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        let details = ProductController(product: items[indexPath.item], baseURL: store.remoteURL)
-        navigationController?.pushViewController(details, animated: true)
+        performSegue(withIdentifier: "ShowProduct", sender: items[indexPath.item])
+    }
+
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        guard segue.identifier == "ShowProduct",
+              let details = segue.destination as? ProductController,
+              let product = sender as? Product else { return }
+        details.configure(product: product, baseURL: store.remoteURL)
     }
 
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout,
                         sizeForItemAt indexPath: IndexPath) -> CGSize {
-        let w = max(1, (collectionView.bounds.width - 5) / 2)
+        let spacing = (collectionViewLayout as? UICollectionViewFlowLayout)?.minimumInteritemSpacing ?? 0
+        let w = max(1, (collectionView.bounds.width - spacing) / 2)
         // У пары карточек всегда одна высота, включая строки со статусом и количеством цветов.
         let first = indexPath.item - indexPath.item % 2
         let pair = items[first..<min(first + 2, items.count)]
         let extraLine = pair.contains { $0.badge != nil && $0.colors != nil }
         return CGSize(width: w, height: w + (extraLine ? 172 : 150))
     }
-
-    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout,
-                        minimumInteritemSpacingForSectionAt section: Int) -> CGFloat { 5 }
-
-    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout,
-                        minimumLineSpacingForSectionAt section: Int) -> CGFloat { 4 }
 }

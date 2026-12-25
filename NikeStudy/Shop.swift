@@ -6,12 +6,13 @@ private struct Promotion {
 }
 
 final class ShopController: UIViewController {
+    @IBOutlet private weak var scroll: UIScrollView!
+    @IBOutlet private weak var categoryContainer: UIView!
+    @IBOutlet private weak var carousel: UIScrollView!
+    @IBOutlet private weak var banners: UIStackView!
     private let strip = CategoryStrip(["Men", "Women", "Kids"], spacing: 19, inset: 18)
     private let tileRatio: CGFloat = 220.0 / 375.0
-    private let scroll = UIScrollView()
-    private let carousel = UIScrollView()
     private let tiles = stack([], spacing: 5, axis: .horizontal)
-    private let banners = stack([], spacing: 5)
 
     private let collections = [
         [Promotion(title: "Best Sellers", image: "shop1"), Promotion(title: "Featured in Nike Air", image: "shop2"),
@@ -28,62 +29,26 @@ final class ShopController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
         navigationItem.rightBarButtonItem = navigationArtwork("magnifyingglass")
-        scroll.showsVerticalScrollIndicator = false
         scroll.contentInsetAdjustmentBehavior = .never
         carousel.accessibilityIdentifier = "shopCollections"
         scroll.accessibilityIdentifier = "shopContent"
-        carousel.showsHorizontalScrollIndicator = false
-        carousel.alwaysBounceHorizontal = true
-        let heading = label("Shop", 28, .medium)
-        let subtitle = label("Must-Haves, Best Sellers & More", 20, .semibold, lines: 1)
-        subtitle.adjustsFontSizeToFitWidth = true
-        subtitle.minimumScaleFactor = 0.8
-        let body = UIView()
-        view.place(scroll)
-        scroll.place(body)
-        for item in [heading, strip, subtitle, carousel, banners] as [UIView] { body.place(item) }
+        categoryContainer.fill(with: strip)
         carousel.place(tiles)
         NSLayoutConstraint.activate([
-            scroll.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scroll.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            body.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor),
-            body.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor),
-            body.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor),
-            body.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor),
-            body.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
-            heading.leadingAnchor.constraint(equalTo: body.leadingAnchor, constant: 18),
-            heading.topAnchor.constraint(equalTo: body.topAnchor, constant: 5),
-            strip.leadingAnchor.constraint(equalTo: body.leadingAnchor),
-            strip.trailingAnchor.constraint(equalTo: body.trailingAnchor),
-            strip.topAnchor.constraint(equalTo: heading.bottomAnchor, constant: 13),
-            strip.heightAnchor.constraint(equalToConstant: 54),
-            subtitle.topAnchor.constraint(equalTo: strip.bottomAnchor, constant: 26),
-            subtitle.leadingAnchor.constraint(equalTo: heading.leadingAnchor),
-            subtitle.trailingAnchor.constraint(equalTo: body.trailingAnchor, constant: -16),
-            carousel.topAnchor.constraint(equalTo: subtitle.bottomAnchor, constant: 25),
-            carousel.leadingAnchor.constraint(equalTo: body.leadingAnchor),
-            carousel.trailingAnchor.constraint(equalTo: body.trailingAnchor),
-            carousel.heightAnchor.constraint(equalTo: body.widthAnchor, multiplier: tileRatio, constant: 40),
             tiles.topAnchor.constraint(equalTo: carousel.contentLayoutGuide.topAnchor),
             tiles.leadingAnchor.constraint(equalTo: carousel.contentLayoutGuide.leadingAnchor, constant: 20),
             tiles.trailingAnchor.constraint(equalTo: carousel.contentLayoutGuide.trailingAnchor, constant: -20),
             tiles.bottomAnchor.constraint(equalTo: carousel.contentLayoutGuide.bottomAnchor),
-            tiles.heightAnchor.constraint(equalTo: carousel.frameLayoutGuide.heightAnchor),
-            banners.topAnchor.constraint(equalTo: carousel.bottomAnchor, constant: 35),
-            banners.leadingAnchor.constraint(equalTo: body.leadingAnchor),
-            banners.trailingAnchor.constraint(equalTo: body.trailingAnchor),
-            banners.bottomAnchor.constraint(equalTo: body.bottomAnchor, constant: -10)
+            tiles.heightAnchor.constraint(equalTo: carousel.frameLayoutGuide.heightAnchor)
         ])
         strip.onSelect = { [weak self] _ in self?.reload() }
         reload()
     }
 
     private func reload() {
-        for group in [tiles, banners] {
+        let groups: [UIStackView] = [tiles, banners]
+        for group in groups {
             for item in group.arrangedSubviews { item.removeFromSuperview() }
         }
         for item in collections[strip.index] {

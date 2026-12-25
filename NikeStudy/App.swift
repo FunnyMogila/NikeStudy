@@ -19,7 +19,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let scene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: scene)
         window.tintColor = .black
-        let navigation = OnboardingNavigation(rootViewController: WelcomeController())
+        let main = UIStoryboard(name: "Main", bundle: nil)
+        let navigation = main.instantiateInitialViewController() as! OnboardingNavigation
         navigation.isNavigationBarHidden = true
         window.rootViewController = navigation
         self.window = window
@@ -27,47 +28,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
-private final class OnboardingNavigation: UINavigationController {
+final class OnboardingNavigation: UINavigationController {
     override var childForStatusBarStyle: UIViewController? { topViewController }
-}
-
-final class StoreTabs: UITabBarController {
-    private let store = CatalogStore()
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        let appearance = UITabBarAppearance()
-        appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = .white
-        appearance.shadowColor = .clear
-        tabBar.standardAppearance = appearance
-        tabBar.scrollEdgeAppearance = appearance
-        tabBar.tintColor = .black
-        tabBar.unselectedItemTintColor = .secondaryLabel
-
-        let shop = ShopController()
-        let home = CatalogController(store: store, mode: .home)
-        let favorites = CatalogController(store: store, mode: .favorites)
-        viewControllers = [
-            tab(home, "Home", "house"),
-            tab(shop, "Shop", "magnifyingglass"),
-            tab(favorites, "Favorites", "heart")
-        ]
-        selectedIndex = 1
-        store.load()
-    }
-
-    private func tab(_ root: UIViewController, _ name: String, _ symbol: String) -> UINavigationController {
-        let navigation = UINavigationController(rootViewController: root)
-        let style = UINavigationBarAppearance()
-        style.configureWithOpaqueBackground()
-        style.backgroundColor = .white
-        style.shadowColor = .clear
-        style.titleTextAttributes = [.font: UIFont.systemFont(ofSize: 16, weight: .medium)]
-        navigation.navigationBar.standardAppearance = style
-        navigation.navigationBar.scrollEdgeAppearance = style
-        navigation.tabBarItem = UITabBarItem(title: name, image: UIImage(systemName: symbol), tag: 0)
-        root.navigationItem.backButtonDisplayMode = .minimal
-        return navigation
-    }
 }

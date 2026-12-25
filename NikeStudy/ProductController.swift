@@ -1,59 +1,35 @@
 import UIKit
 
 final class ProductController: UIViewController, UIScrollViewDelegate {
-    private let product: Product
-    private let baseURL: URL?
-    private let gallery = UIScrollView()
-    private let previews = UIScrollView()
-    private let progress = UIView()
+    @IBOutlet private weak var gallery: UIScrollView!
+    @IBOutlet private weak var previews: UIScrollView!
+    @IBOutlet private weak var progress: UIView!
+    private var product: Product?
+    private var baseURL: URL?
     private let indicator = UIView()
     private var thumbnails: [(button: UIButton, image: UIImageView)] = []
     private var page = 0
     private var pageWidth: CGFloat = 0
 
-    init(product: Product, baseURL: URL?) {
+    func configure(product: Product, baseURL: URL?) {
         self.product = product
         self.baseURL = baseURL
-        super.init(nibName: nil, bundle: nil)
     }
-
-    required init?(coder: NSCoder) { fatalError() }
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        guard let product = product else { return }
         title = product.name
-        view.backgroundColor = .white
         navigationItem.rightBarButtonItem = navigationArtwork("magnifyingglass")
-        gallery.isPagingEnabled = true
         gallery.delegate = self
-        gallery.showsHorizontalScrollIndicator = false
         gallery.contentInsetAdjustmentBehavior = .never
-        previews.showsHorizontalScrollIndicator = false
-        progress.backgroundColor = UIColor(white: 0.87, alpha: 1)
         indicator.backgroundColor = UIColor(white: 0.36, alpha: 1)
         progress.addSubview(indicator)
         progress.isHidden = product.photos.count < 2
-        view.place(gallery)
-        view.place(progress)
-        view.place(previews)
-        let safe = view.safeAreaLayoutGuide
-        NSLayoutConstraint.activate([
-            gallery.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
-            gallery.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
-            gallery.topAnchor.constraint(equalTo: safe.topAnchor),
-            gallery.bottomAnchor.constraint(equalTo: previews.topAnchor, constant: -5),
-            progress.centerXAnchor.constraint(equalTo: gallery.centerXAnchor),
-            progress.widthAnchor.constraint(equalTo: gallery.widthAnchor, multiplier: 0.66),
-            progress.heightAnchor.constraint(equalToConstant: 3),
-            progress.bottomAnchor.constraint(equalTo: gallery.bottomAnchor, constant: -19),
-            previews.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
-            previews.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
-            previews.heightAnchor.constraint(equalTo: safe.heightAnchor, multiplier: 0.252),
-            previews.bottomAnchor.constraint(equalTo: safe.bottomAnchor)
-        ])
         let images = stack([], axis: .horizontal)
         let miniatures = stack([], spacing: 4, axis: .horizontal)
-        for (scroll, row) in [(gallery, images), (previews, miniatures)] {
+        let rows: [(UIScrollView, UIStackView)] = [(gallery, images), (previews, miniatures)]
+        for (scroll, row) in rows {
             scroll.place(row)
             NSLayoutConstraint.activate([
                 row.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor),
