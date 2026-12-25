@@ -109,7 +109,7 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <activityIndicatorView contentMode="scaleToFill" opaque="NO" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Loading products" id="5zg-JD-AQJ">
+                            <activityIndicatorView hidden="YES" contentMode="scaleToFill" opaque="NO" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Loading products" id="5zg-JD-AQJ">
                                 <rect key="frame" x="188.5" y="462.0" width="37" height="37"/>
                             </activityIndicatorView>
                         </subviews>
@@ -168,7 +168,7 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <activityIndicatorView contentMode="scaleToFill" opaque="NO" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Loading products" id="MIz-Xo-No9">
+                            <activityIndicatorView hidden="YES" contentMode="scaleToFill" opaque="NO" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Loading products" id="MIz-Xo-No9">
                                 <rect key="frame" x="188.5" y="432.0" width="37" height="37"/>
                             </activityIndicatorView>
                         </subviews>
