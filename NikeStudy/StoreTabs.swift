@@ -3,7 +3,7 @@ import UIKit
 final class StoreTabs: UITabBarController {
     // У Home и Favorites общие товары и один набор избранного.
     let store = CatalogStore()
-
+    // MARK: Вкладки и выбор Shop при запуске
     override func viewDidLoad() {
         super.viewDidLoad()
         let appearance = UITabBarAppearance()

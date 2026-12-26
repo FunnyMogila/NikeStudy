@@ -23,14 +23,86 @@
         DA252FBC264BD8B2C03B20BC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StoreFlowTests.swift"; sourceTree = "<group>"; };
         F1275B7C91A6F056CF6EB620 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
         2E44AE91F16BD689DBFF9CA7 = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "LaunchScreen.storyboard"; sourceTree = "<group>"; };
-        7F73A2F281C9892514C0BB93 = {isa = PBXFileReference; lastKnownFileType = folder; path = "Catalog"; sourceTree = "<group>"; };
+        7F73A2F281C9892514C0BB93 = {isa = PBXFileReference; lastKnownFileType = folder; path = "Catalog"; sourceTree = SOURCE_ROOT; };
+        C1CD8328844B9D2D1CE3FA25 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
         1426CF2222FEDA47CF1EDBF5 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "NikeStudy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
         6220F407A611D6A3B1162AC7 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = "NikeStudyUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
         FB8B6E2491EF5F3C3216AC68 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
-        BCE16DD0260827ECF338C787 = {isa = PBXGroup; children = (BF26DEF2E33C3E5407B443E4, AF0D068B21978814FB10D024, AFC89ADCAFC05E4B5F4293C8, D46D74D201B179EBC6223F49, 6ED54B1274F86F38640EA23E, 0FFA1D40DEF7E7B6DD040D9A, 23D26C64CBF6009D3682296C, 48552B55103094C741647264, 377309B1E745EA826AFA4815, 63F35B7C5DDA811BAD7B78BA, 353B19328868F5710E9B8E1A, EC0F3FAA532DCFF5EE3A2D6A, F1275B7C91A6F056CF6EB620, 2E44AE91F16BD689DBFF9CA7, FB8B6E2491EF5F3C3216AC68, ); path = "NikeStudy"; sourceTree = "<group>"; };
+        BCE16DD0260827ECF338C787 /* NikeStudy */ = {
+            isa = PBXGroup;
+            children = (
+                164C950C1B4D42688662778A /* 01 Запуск */,
+                76BF72DBAECD4A65ADCAE776 /* 02 Вход и интересы */,
+                9C33E4F85AC94295B5F742C5 /* 03 Магазин */,
+                A7BE94BA4F5B427A93A09D22 /* 04 Данные и сеть */,
+                042987F9DA8F4249BBC30E05 /* 05 Общие элементы */,
+            );
+            path = NikeStudy;
+            sourceTree = "<group>";
+        };
+        164C950C1B4D42688662778A /* 01 Запуск */ = {
+            isa = PBXGroup;
+            children = (
+                2E44AE91F16BD689DBFF9CA7 /* LaunchScreen.storyboard */,
+                BF26DEF2E33C3E5407B443E4 /* App.swift */,
+                FB8B6E2491EF5F3C3216AC68 /* Info.plist */,
+            );
+            name = "01 Запуск";
+            sourceTree = "<group>";
+        };
+        76BF72DBAECD4A65ADCAE776 /* 02 Вход и интересы */ = {
+            isa = PBXGroup;
+            children = (
+                AFC89ADCAFC05E4B5F4293C8 /* Main.storyboard */,
+                EC0F3FAA532DCFF5EE3A2D6A /* Welcome.swift */,
+                63F35B7C5DDA811BAD7B78BA /* Registration.swift */,
+                AF0D068B21978814FB10D024 /* Onboarding.swift */,
+            );
+            name = "02 Вход и интересы";
+            sourceTree = "<group>";
+        };
+        9C33E4F85AC94295B5F742C5 /* 03 Магазин */ = {
+            isa = PBXGroup;
+            children = (
+                D46D74D201B179EBC6223F49 /* Store.storyboard */,
+                6ED54B1274F86F38640EA23E /* StoreTabs.swift */,
+                353B19328868F5710E9B8E1A /* Shop.swift */,
+                0FFA1D40DEF7E7B6DD040D9A /* Catalog.swift */,
+                377309B1E745EA826AFA4815 /* ProductController.swift */,
+            );
+            name = "03 Магазин";
+            sourceTree = "<group>";
+        };
+        A7BE94BA4F5B427A93A09D22 /* 04 Данные и сеть */ = {
+            isa = PBXGroup;
+            children = (
+                23D26C64CBF6009D3682296C /* CatalogStore.swift */,
+                7F73A2F281C9892514C0BB93 /* Catalog */,
+            );
+            name = "04 Данные и сеть";
+            sourceTree = "<group>";
+        };
+        042987F9DA8F4249BBC30E05 /* 05 Общие элементы */ = {
+            isa = PBXGroup;
+            children = (
+                48552B55103094C741647264 /* Components.swift */,
+                F1275B7C91A6F056CF6EB620 /* Assets.xcassets */,
+            );
+            name = "05 Общие элементы";
+            sourceTree = "<group>";
+        };
         04D13FD0AA6F0197CF2C9990 = {isa = PBXGroup; children = (DA252FBC264BD8B2C03B20BC, ); path = "NikeStudyUITests"; sourceTree = "<group>"; };
         FBDC4F23F93125BBEEAE800C = {isa = PBXGroup; children = (1426CF2222FEDA47CF1EDBF5, 6220F407A611D6A3B1162AC7, ); name = Products; sourceTree = "<group>"; };
-        DC76E9F0C0006E8F919E0C51 = {isa = PBXGroup; children = (BCE16DD0260827ECF338C787, 7F73A2F281C9892514C0BB93, 04D13FD0AA6F0197CF2C9990, FBDC4F23F93125BBEEAE800C, ); sourceTree = "<group>"; };
+        DC76E9F0C0006E8F919E0C51 = {
+            isa = PBXGroup;
+            children = (
+                BCE16DD0260827ECF338C787 /* NikeStudy */,
+                04D13FD0AA6F0197CF2C9990 /* NikeStudyUITests */,
+                C1CD8328844B9D2D1CE3FA25 /* README.md */,
+                FBDC4F23F93125BBEEAE800C /* Products */,
+            );
+            sourceTree = "<group>";
+        };
         7A7D1351278AC16DE9D87333 = {isa = XCBuildConfiguration; buildSettings = {
                 CLANG_ENABLE_MODULES = YES;
                 CLANG_ENABLE_OBJC_ARC = YES;

@@ -2,6 +2,28 @@
 
 Учебное приложение на Swift и UIKit для iOS 16 и новее. Экраны и переходы собраны в Interface Builder, динамическое содержимое и анимации написаны на Swift. Для размеров и положения элементов используется Auto Layout. Зависимостей из CocoaPods и Swift Package Manager нет.
 
+## Карта проекта в Xcode
+
+Откройте **NikeStudy** в левой панели (**⌘1**). Первые три группы идут в порядке показа экранов. В двух последних собраны данные и элементы, которые используют несколько экранов. Номера видны только в Xcode. На диске исходники остаются в папке `NikeStudy`.
+
+| Группа | Что показать | Где открыть |
+|---|---|---|
+| **01 Запуск** | Заставка, создание окна и загрузка Main | [LaunchScreen](NikeStudy/LaunchScreen.storyboard), [App.swift](NikeStudy/App.swift#L17-L28), [Info.plist](NikeStudy/Info.plist) |
+| **02 Вход и интересы** | Две кнопки, форма, коллаж и выбор интересов | [Main](NikeStudy/Main.storyboard), [Welcome.swift](NikeStudy/Welcome.swift#L31-L74), [Registration.swift](NikeStudy/Registration.swift#L50-L77), [Onboarding.swift](NikeStudy/Onboarding.swift#L40-L61) |
+| **03 Магазин** | Вкладки, подборки Shop, сетка Home и Favorites, галерея товара | [Store](NikeStudy/Store.storyboard), [StoreTabs.swift](NikeStudy/StoreTabs.swift), [Shop.swift](NikeStudy/Shop.swift), [Catalog.swift](NikeStudy/Catalog.swift#L76-L180), [ProductController.swift](NikeStudy/ProductController.swift#L78-L104) |
+| **04 Данные и сеть** | Загрузка JSON и фотографий, кэш, сохранение избранного | [CatalogStore.swift](NikeStudy/CatalogStore.swift#L46-L112), [Catalog/products.json](Catalog/products.json) |
+| **05 Общие элементы** | Градиент, кнопки, подчёркивание категорий, изображения | [Components.swift](NikeStudy/Components.swift#L52-L77), [Assets.xcassets](NikeStudy/Assets.xcassets) |
+
+**Быстрый переход к коду.** В открытом Swift-файле нажмите [Control + 6](https://developer.apple.com/videos/play/wwdc2026/8013/) или щёлкните последний пункт над кодом. В [меню символов Xcode](https://developer.apple.com/documentation/xcode/editing-source-files-in-xcode) есть разделы `// MARK:` на русском языке. Например, в `Onboarding.swift` выберите «Шкала прогресса от 35% до 45%». Если знаете [номер строки](https://sarunw.com/posts/xcode-shortcuts-for-navigation/), нажмите **⌘L**, введите число и нажмите Return.
+
+| Что движется на экране | Группа и файл | Метод |
+|---|---|---|
+| Логотип в начале | 02 · [Welcome.swift](NikeStudy/Welcome.swift#L47-L74) | `viewDidLayoutSubviews` задаёт начальное положение, `viewDidAppear` запускает анимацию |
+| Поля после Join Us | 02 · [Registration.swift](NikeStudy/Registration.swift#L62-L76) | `viewDidAppear` меняет прозрачность и сдвиг формы |
+| Белая полоса при свайпе | 02 · [Onboarding.swift](NikeStudy/Onboarding.swift#L45-L61) | `scrollViewDidScroll` передаёт долю пути в `updateProgress` |
+| Линия под Men, Women, Kids | 05 · [Components.swift](NikeStudy/Components.swift#L120-L142) | `select` запускает анимацию, `layoutSubviews` задаёт ширину и положение |
+| Бегунок под фото товара | 03 · [ProductController.swift](NikeStudy/ProductController.swift#L78-L104) | `positionIndicator` вычисляет сдвиг по положению галереи |
+
 **Просмотр изображений на Windows и Mac.** Распакуйте архив целиком и откройте [Assets.html](Assets.html) в браузере. Страница показывает ресурсы из папок приложения и работает без интернета. Сам интерфейс iOS можно проверить в Xcode.
 
 ## Первый запуск на Mac
@@ -13,7 +35,9 @@
 
 ## Как показать Storyboard в Xcode
 
-В дереве проекта (⌘1) раскройте группу NikeStudy. В **Main.storyboard** уменьшите масштаб, чтобы увидеть приветствие, лист регистрации, контейнер с двумя страницами и ссылку Store. Линии от Join Us и Sign In ведут в разные сцены. Get Started вызывает действие на уже открытом контейнере. Обе страницы встроены в него через Embed. В **Store.storyboard** видны три стека навигации и переходы ShowProduct к одной сцене товара. В **LaunchScreen.storyboard** находится статичный логотип.
+1. **01 Запуск → LaunchScreen.storyboard** содержит статичный логотип. Движение начинается уже на экране приветствия.
+2. **02 Вход и интересы → Main.storyboard** объединяет приветствие, форму регистрации, контейнер с двумя страницами и ссылку Store. Уменьшите масштаб, чтобы увидеть все сцены. Линии от Join Us и Sign In ведут в разные сцены. Get Started вызывает действие на уже открытом контейнере. Обе страницы встроены в него через Embed.
+3. **03 Магазин → Store.storyboard** показывает три стека навигации и переходы ShowProduct из Home и Favorites к одной сцене товара.
 
 Удерживая Control, нажмите на элемент в Interface Builder, чтобы посмотреть связанные действия и свойства. В **Onboarding.swift** откройте `scrollViewDidScroll` и `updateProgress`. Ширина белой части равна ширине дорожки, умноженной на долю от 0,35 до 0,45. В середине движения заполняется 40%. На ширине дорожки 180 пунктов это 72 пункта.
 
@@ -56,20 +80,6 @@ python3 serve_catalog.py
 | Снять отметку в Favorites | Товар исчезает из избранного. В Home сердечко снова пустое. |
 
 **⌘U** запускает четыре UI-теста из `NikeStudyUITests/StoreFlowTests.swift` на симуляторе с iOS 17 или новее. Первый проверяет форму, Cancel, отдельный переход по Sign In и выбор интересов. Отдельный тест проверяет прокрутку коллажа, заполнение шкалы, свайп в обе стороны и сохранение выбора. Ещё один тест проверяет вкладки, фильтр и сохранение избранного после перезапуска. Последний проверяет обе прокрутки Shop, категорию Shoes в Home и переключение фотографий. Тесты используют встроенный каталог. Сеть проверяется отдельно при обычном запуске по журналу запросов.
-
-## Где искать реализацию
-
-| Файл | Назначение |
-|---|---|
-| `App.swift` | Окно приложения и запуск Main.storyboard |
-| `Welcome.swift`, `Registration.swift` | Анимация логотипа, показ листа и поведение полей формы |
-| `Onboarding.swift` | Коллаж, страницы, шкала, UITableView с интересами и завершение знакомства |
-| `StoreTabs.swift` | Три вкладки и общий экземпляр каталога |
-| `Components.swift` | Кнопки, градиенты, анимированный переключатель |
-| `Shop.swift` | Горизонтальные подборки и вертикальные баннеры |
-| `CatalogStore.swift` | JSONDecoder, URLSession, кэш фото, отмена запросов и избранное |
-| `Catalog.swift` | Сетка UICollectionView, фильтр категорий и Favorites |
-| `ProductController.swift` | Фотографии и миниатюры выбранного товара |
 
 ## Соответствие заданию
 

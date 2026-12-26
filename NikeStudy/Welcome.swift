@@ -17,7 +17,7 @@ func styleHeadline(_ result: UILabel, size: CGFloat, lineHeight: CGFloat, width:
     result.isAccessibilityElement = true
     result.accessibilityTraits = .header
 }
-
+// MARK: - Приветствие
 final class WelcomeController: UIViewController {
     @IBOutlet private weak var background: UIImageView!
     @IBOutlet private weak var mark: UIImageView!
@@ -28,7 +28,7 @@ final class WelcomeController: UIViewController {
     private var started = false
     private var titleWidth: CGFloat = 0
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
-
+    // MARK: Градиент и кнопки
     override func viewDidLoad() {
         super.viewDidLoad()
         background.fill(with: Shade([0.30, 0.30, 1, 1], positions: [0, 0.36, 0.83, 1]))
@@ -37,14 +37,14 @@ final class WelcomeController: UIViewController {
         background.alpha = 0
         content.alpha = 0
     }
-
+    // MARK: Join Us и показ формы
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if let form = segue.destination as? RegistrationController {
             form.modalPresentationStyle = .pageSheet
             form.sheetPresentationController?.detents = [.large()]
         }
     }
-
+    // MARK: Анимация логотипа и фона
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         if titleLabel.bounds.width > 0, titleWidth != titleLabel.bounds.width {

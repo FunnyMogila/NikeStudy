@@ -1,5 +1,5 @@
 import UIKit
-
+// MARK: - Размещение элементов и Auto Layout
 extension UIView {
     func place(_ child: UIView) {
         addSubview(child)
@@ -16,7 +16,7 @@ extension UIView {
         ])
     }
 }
-
+// MARK: - Текст, контейнеры и изображения
 func label(_ text: String, _ size: CGFloat, _ weight: UIFont.Weight = .regular,
            color: UIColor = .black, lines: Int = 0) -> UILabel {
     let result = UILabel()
@@ -49,7 +49,7 @@ func navigationArtwork(_ symbol: String) -> UIBarButtonItem {
     image.isAccessibilityElement = false
     return UIBarButtonItem(customView: image)
 }
-
+// MARK: - Оформление кнопок
 func stylePill(_ button: UIButton, outline: Bool = false) {
     button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
     button.setTitleColor(outline ? .white : .black, for: .normal)
@@ -58,7 +58,7 @@ func stylePill(_ button: UIButton, outline: Bool = false) {
     button.layer.borderWidth = outline ? 1 : 0
     button.layer.borderColor = UIColor.white.cgColor
 }
-
+// MARK: - Градиент поверх фото
 final class Shade: UIView {
     override class var layerClass: AnyClass { CAGradientLayer.self }
 
@@ -72,7 +72,7 @@ final class Shade: UIView {
 
     required init?(coder: NSCoder) { fatalError() }
 }
-
+// MARK: - Категории в Shop и Home
 // Одна и та же полоса работает для разделов Shop и для фильтров каталога.
 final class CategoryStrip: UIScrollView {
     private let row = UIStackView()
@@ -117,7 +117,7 @@ final class CategoryStrip: UIScrollView {
     }
 
     required init?(coder: NSCoder) { fatalError() }
-
+    // MARK: Положение и анимация подчёркивания
     override func layoutSubviews() {
         super.layoutSubviews()
         guard buttons.indices.contains(index) else { return }

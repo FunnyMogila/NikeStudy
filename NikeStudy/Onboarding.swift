@@ -1,5 +1,5 @@
 import UIKit
-
+// MARK: - Sign In и две страницы
 // Два встроенных контроллера остаются на месте при перелистывании в обе стороны.
 final class OnboardingController: UIViewController, UIScrollViewDelegate {
     @IBOutlet private weak var pages: UIScrollView!
@@ -37,12 +37,12 @@ final class OnboardingController: UIViewController, UIScrollViewDelegate {
         }
         scrollViewDidScroll(pages)
     }
-
+    // MARK: Get Started и перелистывание
     func showInterests() {
         let target = CGPoint(x: pages.bounds.width, y: 0)
         pages.setContentOffset(target, animated: !UIAccessibility.isReduceMotionEnabled)
     }
-
+    // MARK: Шкала прогресса от 35% до 45%
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let width = scrollView.bounds.width
         guard width > 0, width == lastWidth else { return }
@@ -60,7 +60,7 @@ final class OnboardingController: UIViewController, UIScrollViewDelegate {
         interestsPage.accessibilityElementsHidden = fraction < 0.5
     }
 }
-
+// MARK: - Коллаж и градиенты
 final class IntroController: UIViewController {
     @IBOutlet private weak var collage: UIScrollView!
     @IBOutlet private weak var mosaic: UIView!
@@ -100,7 +100,7 @@ final class IntroController: UIViewController {
         (parent as? OnboardingController)?.showInterests()
     }
 }
-
+// MARK: - Список интересов
 final class InterestsController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     @IBOutlet private weak var background: UIImageView!
     @IBOutlet private weak var table: UITableView!
@@ -142,14 +142,14 @@ final class InterestsController: UIViewController, UITableViewDataSource, UITabl
         cell.accessibilityTraits = chosen ? [.button, .selected] : .button
         return cell
     }
-
+    // MARK: Выбор и снятие отметки
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: false)
         if !selection.insert(indexPath.row).inserted { selection.remove(indexPath.row) }
         tableView.reloadRows(at: [indexPath], with: .none)
     }
 }
-
+// MARK: - Ячейка интереса
 private final class InterestCell: UITableViewCell {
     let icon = UIImageView()
     let name = label("", 22, lines: 1)
@@ -178,7 +178,7 @@ private final class InterestCell: UITableViewCell {
 
     required init?(coder: NSCoder) { fatalError() }
 }
-
+// MARK: - Next и переход в магазин
 // Next завершает знакомство. Новый корень окна загружает ссылка на Store.storyboard.
 final class FinishOnboardingSegue: UIStoryboardSegue {
     override func perform() {

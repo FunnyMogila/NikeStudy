@@ -1,5 +1,5 @@
 import UIKit
-
+// MARK: - Ячейка товара и сердечко
 private final class ProductCell: UICollectionViewCell {
     private let photo = ProductPhoto()
     private let heart = UIButton(type: .system)
@@ -47,7 +47,7 @@ private final class ProductCell: UICollectionViewCell {
     }
 
     required init?(coder: NSCoder) { fatalError() }
-
+    // MARK: Повторное использование ячейки
     override func prepareForReuse() {
         super.prepareForReuse()
         photo.reset()
@@ -73,7 +73,7 @@ private final class ProductCell: UICollectionViewCell {
         heart.accessibilityLabel = (selected ? "Remove from Favorites: " : "Add to Favorites: ") + (name.text ?? "")
     }
 }
-
+// MARK: - Home и Favorites
 final class CatalogController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     enum Mode { case home, favorites }
     @IBOutlet private weak var grid: UICollectionView!
@@ -126,7 +126,7 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
     @objc private func returnToShop() {
         tabBarController?.selectedIndex = 1
     }
-
+    // MARK: Обновление избранного
     @objc private func changed(_ note: Notification) {
         if mode == .home, note.userInfo?["favorite"] != nil {
             for path in grid.indexPathsForVisibleItems where items.indices.contains(path.item) {
@@ -138,7 +138,7 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
         if !store.loading { refresh.endRefreshing() }
         filter(scrollToTop: false)
     }
-
+    // MARK: Фильтр категорий и пустая сетка
     private func filter(scrollToTop: Bool) {
         let group = Category.allCases[strip.index]
         items = store.products.filter { product in
@@ -165,7 +165,7 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
         cell.display(items[indexPath.item], store: store)
         return cell
     }
-
+    // MARK: ShowProduct и передача товара
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         performSegue(withIdentifier: "ShowProduct", sender: items[indexPath.item])
     }
@@ -176,7 +176,7 @@ final class CatalogController: UIViewController, UICollectionViewDataSource, UIC
               let product = sender as? Product else { return }
         details.configure(product: product, baseURL: store.remoteURL)
     }
-
+    // MARK: Размеры двух колонок
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout,
                         sizeForItemAt indexPath: IndexPath) -> CGSize {
         let spacing = (collectionViewLayout as? UICollectionViewFlowLayout)?.minimumInteritemSpacing ?? 0

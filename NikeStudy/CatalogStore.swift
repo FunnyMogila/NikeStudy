@@ -8,7 +8,7 @@ enum Category: String, Codable, CaseIterable {
     case shoes = "Shoes"
     case accessories = "Accessories & Equipment"
 }
-
+// MARK: - Модель товара и разбор JSON
 struct Product: Decodable, Identifiable {
     let id: String
     let name: String
@@ -43,7 +43,7 @@ struct Product: Decodable, Identifiable {
         return products
     }
 }
-
+// MARK: - Хранилище каталога
 final class CatalogStore: NSObject {
     static let changed = Notification.Name("NikeStudy.catalogChanged")
     private let key = "favoriteProductIDs"
@@ -61,7 +61,7 @@ final class CatalogStore: NSObject {
         guard let value = value, let url = URL(string: value), url.host != nil else { return nil }
         return url
     }
-
+    // MARK: Избранное в UserDefaults
     func toggle(_ id: String) {
         if !favorites.insert(id).inserted { favorites.remove(id) }
         UserDefaults.standard.set(Array(favorites), forKey: key)
@@ -71,7 +71,7 @@ final class CatalogStore: NSObject {
     private func notify() {
         NotificationCenter.default.post(name: Self.changed, object: self)
     }
-
+    // MARK: Запрос каталога и локальная копия
     func load() {
         guard !loading else { return }
         loading = true
@@ -108,7 +108,7 @@ final class CatalogStore: NSObject {
         notify()
     }
 }
-
+// MARK: - Фотографии, кэш и отмена запросов
 // Ячейка отменяет предыдущий запрос при переиспользовании.
 // Даже если ответ уже в очереди, идентификатор не даст ему заменить новое фото.
 final class ProductPhoto: UIView {

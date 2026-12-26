@@ -15,7 +15,7 @@ final class ProductController: UIViewController, UIScrollViewDelegate {
         self.product = product
         self.baseURL = baseURL
     }
-
+    // MARK: Галерея и миниатюры
     override func viewDidLoad() {
         super.viewDidLoad()
         guard let product = product else { return }
@@ -75,7 +75,7 @@ final class ProductController: UIViewController, UIScrollViewDelegate {
         }
         positionIndicator()
     }
-
+    // MARK: Бегунок галереи
     private func positionIndicator() {
         guard pageWidth > 0, thumbnails.count > 1 else { return }
         let distance = pageWidth * CGFloat(thumbnails.count - 1)
@@ -84,7 +84,7 @@ final class ProductController: UIViewController, UIScrollViewDelegate {
         indicator.frame = CGRect(x: (progress.bounds.width - width) * fraction, y: 0,
                                  width: width, height: progress.bounds.height)
     }
-
+    // MARK: Выбор миниатюры при свайпе
     private func select(_ index: Int) {
         guard thumbnails.indices.contains(index) else { return }
         page = index

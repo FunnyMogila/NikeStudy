@@ -4,7 +4,7 @@ private struct Promotion {
     let title: String
     let image: String
 }
-
+// MARK: - Подборки Men, Women и Kids
 final class ShopController: UIViewController {
     @IBOutlet private weak var scroll: UIScrollView!
     @IBOutlet private weak var categoryContainer: UIView!
@@ -26,7 +26,7 @@ final class ShopController: UIViewController {
         Promotion(title: "New & Featured", image: "banner1"), Promotion(title: "Shoes", image: "banner2"),
         Promotion(title: "Clothing", image: "banner3"), Promotion(title: "Accessories & Equipment", image: "banner4")
     ]
-
+    // MARK: Прокрутка страницы и карусели
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationItem.rightBarButtonItem = navigationArtwork("magnifyingglass")
@@ -45,7 +45,7 @@ final class ShopController: UIViewController {
         strip.onSelect = { [weak self] _ in self?.reload() }
         reload()
     }
-
+    // MARK: Обновление плиток и баннеров
     private func reload() {
         let groups: [UIStackView] = [tiles, banners]
         for group in groups {

@@ -1,5 +1,5 @@
 import UIKit
-
+// MARK: - Поле формы
 private final class FormField: UIView {
     let input = UITextField()
     let icon = UIButton(type: .system)
@@ -47,7 +47,7 @@ private final class FormField: UIView {
 
     required init?(coder: NSCoder) { fatalError() }
 }
-
+// MARK: - Join Us и Cancel
 final class RegistrationController: UIViewController {
     @IBOutlet private weak var bar: UIView!
     private let scroll = UIScrollView()
@@ -59,7 +59,7 @@ final class RegistrationController: UIViewController {
         view.endEditing(true)
         dismiss(animated: true)
     }
-
+    // MARK: Анимация появления полей
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         guard !animatedForm else { return }
@@ -74,7 +74,7 @@ final class RegistrationController: UIViewController {
             self.scroll.transform = .identity
         }
     }
-
+    // MARK: Прокрутка формы и клавиатура
     override func viewDidLoad() {
         super.viewDidLoad()
         if !UIAccessibility.isReduceMotionEnabled { scroll.alpha = 0 }
@@ -136,7 +136,7 @@ final class RegistrationController: UIViewController {
         guard let input = scroll.subviews.flatMap({ $0.allTextFields }).first(where: { $0.isFirstResponder }) else { return }
         scroll.scrollRectToVisible(input.convert(input.bounds, to: scroll).insetBy(dx: 0, dy: -16), animated: true)
     }
-
+    // MARK: Код, имя, пароль и дата рождения
     private func fields() -> UIStackView {
         let mark = picture("swoosh", mode: .scaleAspectFit)
         mark.image = mark.image?.withRenderingMode(.alwaysTemplate)
@@ -225,7 +225,7 @@ final class RegistrationController: UIViewController {
         form.setCustomSpacing(38, after: intro)
         return form
     }
-
+    // MARK: Подтверждение даты
     @objc private func setDate() {
         birthday.input.text = picker.date.formatted(date: .numeric, time: .omitted)
         birthday.input.resignFirstResponder()
